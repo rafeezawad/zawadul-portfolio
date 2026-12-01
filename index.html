@@ -1,1394 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>
-   Md. Zawadul Islam | Engineering Portfolio
-  </title>
-  <meta content="Portfolio of Md. Zawadul Islam, an Electrical and Electronic Engineering graduate with experience in engineering projects, robotics, power systems, embedded systems, signal processing, leadership and project coordination." name="description"/>
-  <meta content="Md. Zawadul Islam | Engineering Portfolio" property="og:title"/>
-  <meta content="Electrical &amp; Electronic Engineering portfolio featuring technical projects, leadership experience and multidisciplinary engineering work." property="og:description"/>
-  <meta content="assets/images/portfolio-preview.jpg" property="og:image"/>
-  <meta content="website" property="og:type"/>
-  <link href="assets/images/favicon.png" rel="icon" type="image/png"/>
-  <link href="style.css" rel="stylesheet"/>
- </head>
- <body>
-  <!-- =========================
-       NAVIGATION
-  ========================== -->
-  <header class="header">
-   <nav class="navbar container">
-    <a class="logo" href="#home">
-     ZAWADUL
-     <span>
-      / PORTFOLIO
-     </span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-     <li>
-      <a href="#home">
-       Home
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+
+  <title>Md. Zawadul Islam — Engineering Portfolio</title>
+
+  <meta name="description" content="Engineering portfolio of Md. Zawadul Islam, EEE graduate from AUST. Explore projects in power electronics, protection, robotics, embedded systems and signal processing, alongside leadership experience.">
+
+  <meta property="og:title" content="Md. Zawadul Islam — Engineering Portfolio">
+  <meta property="og:description" content="Nine engineering projects. Practical implementation, technical thinking and leadership.">
+  <meta property="og:image" content="assets/images/portfolio-preview.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Zawadul portfolio home">
+        <span class="brand-symbol">Z<span>/</span></span>
+        <span class="brand-wordmark">
+          ZAWADUL
+          <small>ENGINEERING INDEX</small>
+        </span>
       </a>
-     </li>
-     <li>
-      <a href="#profile">
-       Profile
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#education">Education</a>
+        <a href="#recognition">Recognition</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="header-cv" href="assets/documents/Zawadul-Islam-CV-2026.pdf" target="_blank" rel="noopener noreferrer">
+        View CV <span aria-hidden="true">↗</span>
       </a>
-     </li>
-     <li>
-      <a href="#experience">
-       Experience
-      </a>
-     </li>
-     <li>
-      <a href="#projects">
-       Projects
-      </a>
-     </li>
-     <li>
-      <a href="#capabilities">
-       Capabilities
-      </a>
-     </li>
-     <li>
-      <a href="#education">
-       Education
-      </a>
-     </li>
-     <li>
-      <a href="#contact">
-       Contact
-      </a>
-     </li>
-    </ul>
-    <button aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation menu" class="menu-btn" id="menuBtn" type="button">
-     ☰
-    </button>
-   </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
-  <main>
-   <section class="hero" id="home">
-    <div class="container hero-layout">
-     <div class="hero-content">
-      <div class="hero-status">
-       <span class="status-dot">
-       </span>
-       OPEN TO GRADUATE &amp; PROFESSIONAL OPPORTUNITIES
-      </div>
-      <p class="hero-kicker">
-       ELECTRICAL &amp; ELECTRONIC ENGINEERING GRADUATE
-      </p>
-      <h1>
-       Md. Zawadul
-       <span>
-        Islam
-       </span>
-      </h1>
-      <p class="hero-lead">
-       Engineering graduate focused on practical problem-solving, project execution and collaborative leadership.
-      </p>
-      <p class="hero-copy">
-       Electrical &amp; Electronic Engineering graduate from Ahsanullah University of Science and Technology with hands-on experience in power systems, protection, robotics, embedded systems, electronics and signal processing. I bring engineering problem-solving together with project coordination, communication and leadership.
-      </p>
-      <div class="hero-actions">
-       <a class="button button-primary" href="#projects">
-        View Projects
-       </a>
-       <a class="button button-secondary" href="assets/documents/Zawadul-Islam-CV-2026.pdf" rel="noopener noreferrer" target="_blank">
-        View CV
-       </a>
-      </div>
-      <div class="hero-meta">
-       <div class="hero-meta-item">
-        <span class="meta-label">
-         PROFESSIONAL FOCUS
-        </span>
-        <span>
-         Engineering &middot; Technology &middot; Operations
-        </span>
-       </div>
-       <div class="hero-meta-item">
-        <span class="meta-label">
-         CURRENT ROLE
-        </span>
-        <span>
-         EEE Graduate, AUST
-        </span>
-       </div>
-      </div>
-     </div>
-     <div class="hero-portrait">
-      <div class="portrait-frame">
-       <img alt="Md. Zawadul Islam" src="assets/images/profile.jpg"/>
-       <div class="portrait-overlay">
-        <div>
-         <small>
-          ACADEMIC BACKGROUND
-         </small>
-         <strong>
-          EEE Graduate
-         </strong>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-topline">
+          <span>INDEPENDENT ENGINEERING PORTFOLIO</span>
+          <span>EST. 2022 / DHAKA, BANGLADESH</span>
         </div>
-        <span>
-         AUST
-        </span>
-       </div>
+
+        <div class="hero-main">
+          <div class="hero-copy">
+            <div class="availability">
+              <span class="availability-dot"></span>
+              OPEN TO PROFESSIONAL OPPORTUNITIES
+            </div>
+
+            <p class="hero-overline">MD. ZAWADUL ISLAM / EEE GRADUATE</p>
+
+            <h1>
+              Thinking<br>
+              <em>through</em><br>
+              engineering<span class="hero-period">.</span>
+            </h1>
+
+            <p class="hero-intro">
+              I work at the intersection of technical problem-solving,
+              practical engineering and collaborative leadership.
+            </p>
+
+            <p class="hero-description">
+              Electrical & Electronic Engineering graduate from
+              Ahsanullah University of Science and Technology.
+              My work spans power systems, protection, robotics,
+              embedded systems, electronics and signal processing.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="action-primary">
+                Explore the work <span aria-hidden="true">↗</span>
+              </a>
+              <a href="assets/documents/Zawadul-Islam-CV-2026.pdf" target="_blank" rel="noopener noreferrer" class="action-secondary">
+                Curriculum Vitae <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-mat">
+              <img src="assets/images/profile.jpg" alt="Portrait of Md. Zawadul Islam" fetchpriority="high">
+              <div class="portrait-index">
+                <span>FIG. 001</span>
+                <span>THE ENGINEER</span>
+              </div>
+            </div>
+            <div class="hero-visual-note">
+              <span>PERSONAL ARCHIVE / 2026</span>
+              <span>EEE · AUST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottomline">
+          <div><span>01</span> ENGINEERING</div>
+          <div><span>02</span> EXECUTION</div>
+          <div><span>03</span> LEADERSHIP</div>
+          <a href="#profile">SCROLL TO EXPLORE ↓</a>
+        </div>
       </div>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="profile">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       01
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section profile-section" id="profile">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-index">01 / PROFILE</span>
+          <h2>Beyond the <em>discipline.</em></h2>
+          <p>An engineering foundation shaped by practical work and organizational responsibility.</p>
+        </div>
+
+        <div class="profile-editorial">
+          <div class="profile-statement">
+            <span class="editorial-label">A SHORT INTRODUCTION</span>
+            <p>
+              Engineering taught me how to approach a problem.
+              Working with people taught me how to carry a solution forward.
+            </p>
+          </div>
+
+          <div class="profile-body">
+            <p>
+              I am an Electrical & Electronic Engineering graduate from
+              Ahsanullah University of Science and Technology, with academic
+              and practical experience in power systems, protection,
+              robotics, embedded systems, digital electronics,
+              instrumentation, communication systems and digital signal processing.
+            </p>
+            <p>
+              Through engineering projects, I have worked with circuit
+              implementation, programming, simulation, testing,
+              troubleshooting, technical documentation and analysis.
+            </p>
+            <p>
+              My leadership experience includes coordinating teams,
+              planning engineering events, managing responsibilities
+              and working across technical and organizational functions.
+              I am interested in engineering, technology, energy,
+              manufacturing, operations and multidisciplinary roles.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-facts">
+          <div class="fact"><span>DISCIPLINE</span><strong>Electrical & Electronic Engineering</strong></div>
+          <div class="fact"><span>UNIVERSITY</span><strong>AUST</strong></div>
+          <div class="fact"><span>FINAL CGPA</span><strong>3.64 / 4.00</strong></div>
+          <div class="fact"><span>ENGINEERING PROJECTS</span><strong>09 documented works</strong></div>
+        </div>
       </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        PROFILE
-       </p>
-       <h2>
-        Engineering foundation.
-        <span>
-         Professional mindset.
-        </span>
-       </h2>
-       <p>
-        Technical engineering capability supported by
-              analytical thinking, communication, leadership
-              and practical project execution.
-       </p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-dark" id="experience">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-index">02 / EXPERIENCE</span>
+          <h2>Work with <em>people.</em></h2>
+          <p>Leadership, event execution, technical coordination and student-industry engagement.</p>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-entry">
+            <div class="experience-date">JAN — JUL 2026<span>01 / LEADERSHIP</span></div>
+            <div class="experience-main">
+              <span class="experience-org">AUST ROBOTICS CLUB</span>
+              <h3>Vice President</h3>
+              <p>Led technical and organizational activities involving robotics, embedded systems, workshops and engineering events. Coordinated project teams and supervised collaboration across technical, organizing, design and promotional functions.</p>
+            </div>
+            <div class="experience-thumb">
+              <img src="assets/experience/robotics-club.jpg" alt="AUST Robotics Club" loading="lazy">
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <div class="experience-date">DEC 2024 — JUN 2025<span>02 / ORGANIZATION</span></div>
+            <div class="experience-main">
+              <span class="experience-org">AIAA AUST STUDENT BRANCH</span>
+              <h3>Organizing Director</h3>
+              <p>Planned and executed engineering seminars, workshops and technical events. Coordinated multidisciplinary teams and managed participant communication, registration, logistics and event operations.</p>
+            </div>
+            <div class="experience-thumb">
+              <img src="assets/experience/aiaa.jpg" alt="AIAA AUST Student Branch" loading="lazy">
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <div class="experience-date">2024 — 2025<span>03 / INDUSTRY OUTREACH</span></div>
+            <div class="experience-main">
+              <span class="experience-org">ULTERIOR ENGINEERING LTD.</span>
+              <h3>Campus Partner</h3>
+              <p>Represented the organization on campus, supported student-industry communication and promoted engineering opportunities and professional development initiatives.</p>
+            </div>
+            <div class="experience-thumb">
+              <img src="assets/experience/ulterior-engineering.jpg" alt="Ulterior Engineering Ltd." loading="lazy">
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <div class="experience-date">2024 — 2025<span>04 / ENGAGEMENT</span></div>
+            <div class="experience-main">
+              <span class="experience-org">INTERACTIVE CARES</span>
+              <h3>Brand Representative</h3>
+              <p>Supported educational program promotion, campus outreach, student engagement and communication about learning opportunities.</p>
+            </div>
+            <div class="experience-thumb">
+              <img src="assets/experience/interactive-cares.jpg" alt="Interactive Cares" loading="lazy">
+            </div>
+          </article>
+        </div>
       </div>
-     </div>
-     <div class="profile-layout">
-      <div class="profile-story">
-       <p class="profile-opening">
-        I am an Electrical &amp; Electronic Engineering graduate from Ahsanullah University of Science and Technology with experience across power systems, protection, robotics, embedded systems, digital electronics, instrumentation, communication systems and digital signal processing.
-       </p>
-       <p>
-        My engineering and academic projects have provided
-              practical experience in problem identification,
-              circuit implementation, programming, simulation,
-              testing, troubleshooting, technical documentation
-              and engineering analysis.
-       </p>
-       <p>
-        Beyond technical work, I have developed leadership and
-              organizational experience through project coordination,
-              engineering events, team supervision, communication,
-              promotional activities and collaboration across
-              different functional teams.
-       </p>
-       <p>
-        I am particularly interested in opportunities where I can
-              combine engineering knowledge, analytical thinking,
-              communication and leadership across engineering,
-              technology, energy, manufacturing, operations,
-              project management and multidisciplinary environments.
-       </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects-section" id="projects">
+      <div class="section-shell">
+        <div class="section-heading projects-heading">
+          <div>
+            <span class="section-index">03 / PROJECT ARCHIVE</span>
+            <h2>Proof of <em>work.</em></h2>
+            <p>From circuit design to physical implementation, testing and analysis.</p>
+          </div>
+          <div class="archive-count"><strong>09</strong><span>DOCUMENTED<br>PROJECTS</span></div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <article class="project-card project-feature">
+            <a class="project-image-link" href="projects/obstacle-handling-bot.html">
+              <img src="assets/projects/obstacle-bot/robot-front.jpg" alt="Obstacle detecting and object handling robot" loading="lazy">
+              <span class="image-number">P—01</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">ROBOTICS / EMBEDDED SYSTEMS</span>
+              <h3>Obstacle Detecting & Object Handling Bot</h3>
+              <p>Autonomous Arduino robot with obstacle detection, motor control and servo-based object handling.</p>
+              <div class="project-bottom"><span>ARDUINO · SENSORS · AUTOMATION</span><a href="projects/obstacle-handling-bot.html" aria-label="Explore Obstacle Handling Bot">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image-link" href="projects/3-level-h-bridge-inverter.html">
+              <img src="assets/projects/h-bridge-inverter/inverter-circuit.png" alt="Three-level H-Bridge inverter circuit" loading="lazy">
+              <span class="image-number">P—02</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">POWER ELECTRONICS</span>
+              <h3>3-Level Cascaded H-Bridge Inverter</h3>
+              <p>Arduino-controlled MOSFET inverter producing a three-level AC waveform from a 12 V DC supply.</p>
+              <div class="project-bottom"><span>PWM · MOSFET · DC–AC</span><a href="projects/3-level-h-bridge-inverter.html" aria-label="Explore H-Bridge Inverter">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image-link" href="projects/induction-motor-protection.html">
+              <img src="assets/projects/induction-motor-protection/motor-circuit.png" alt="Induction motor fault detection and protection circuit" loading="lazy">
+              <span class="image-number">P—03</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">POWER SYSTEM PROTECTION</span>
+              <h3>Single-Phase Induction Motor Protection</h3>
+              <p>Multi-sensor fault detection with automatic relay isolation, buzzer alerts and LCD monitoring.</p>
+              <div class="project-bottom"><span>ARDUINO · SENSORS · PROTECTION</span><a href="projects/induction-motor-protection.html" aria-label="Explore Induction Motor Protection">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image-link" href="projects/overload-protection.html">
+              <img src="assets/projects/overload-protection/overload-hardware.jpg" alt="Overload detection and protection hardware" loading="lazy">
+              <span class="image-number">P—04</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">POWER SYSTEMS</span>
+              <h3>Overload Detection & Protection System</h3>
+              <p>Real-time current monitoring with automatic relay tripping and fault indication.</p>
+              <div class="project-bottom"><span>ACS712 · ARDUINO · RELAY</span><a href="projects/overload-protection.html" aria-label="Explore Overload Protection">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card extra-project" hidden>
+            <a class="project-image-link" href="projects/am-receiver.html">
+              <img src="assets/projects/am-receiver/am-receiver-hardware.jpg" alt="AM receiver hardware" loading="lazy">
+              <span class="image-number">P—05</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">COMMUNICATION ENGINEERING</span>
+              <h3>AM Receiver Design & Implementation</h3>
+              <p>Analog receiver using LC tuning, diode detection, transistor amplification and LM386 audio output.</p>
+              <div class="project-bottom"><span>LC TUNING · LM386 · ANALOG</span><a href="projects/am-receiver.html" aria-label="Explore AM Receiver">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card extra-project" hidden>
+            <a class="project-image-link" href="projects/digital-voting-system.html">
+              <img src="assets/projects/digital-voting/voting-hardware.jpg" alt="Digital voting system hardware" loading="lazy">
+              <span class="image-number">P—06</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">DIGITAL ELECTRONICS</span>
+              <h3>Digital Voting System</h3>
+              <p>Sequential-logic voting system using digital counters, seven-segment displays and vote comparison.</p>
+              <div class="project-bottom"><span>74LS90 · LOGIC · DISPLAY</span><a href="projects/digital-voting-system.html" aria-label="Explore Digital Voting System">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card extra-project" hidden>
+            <a class="project-image-link" href="projects/ar-frequency-estimation.html">
+              <img src="assets/projects/ar-frequency/pic2.png" alt="AR frequency estimation MATLAB result" loading="lazy">
+              <span class="image-number">P—07</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">DIGITAL SIGNAL PROCESSING</span>
+              <h3>AR Frequency Estimation of Voice Signal</h3>
+              <p>MATLAB analysis using Burg, Yule-Walker and Levinson-Durbin methods.</p>
+              <div class="project-bottom"><span>MATLAB · DSP · ANALYSIS</span><a href="projects/ar-frequency-estimation.html" aria-label="Explore AR Frequency Estimation">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card extra-project" hidden>
+            <a class="project-image-link" href="projects/fsr-force-measurement.html">
+              <img src="assets/projects/fsr-force/fsr-hardware.jpg" alt="FSR force measurement hardware" loading="lazy">
+              <span class="image-number">P—08</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">MEASUREMENT / INSTRUMENTATION</span>
+              <h3>Applied Force Measurement Using FSR</h3>
+              <p>Force-sensitive resistor measurement using analog signal conditioning and LED indication.</p>
+              <div class="project-bottom"><span>FSR · LM3914 · SENSORS</span><a href="projects/fsr-force-measurement.html" aria-label="Explore FSR Measurement">↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card extra-project" hidden>
+            <a class="project-image-link" href="projects/mole-game.html">
+              <img src="assets/projects/mole-game/mole-game-screen-1.png" alt="MATLAB Mole Game application" loading="lazy">
+              <span class="image-number">P—09</span>
+            </a>
+            <div class="project-info">
+              <span class="project-discipline">MATLAB / PROGRAMMING</span>
+              <h3>Mole Game — MATLAB Application</h3>
+              <p>Interactive MATLAB application featuring randomized targets, scoring and event handling.</p>
+              <div class="project-bottom"><span>MATLAB · GUI · PROGRAMMING</span><a href="projects/mole-game.html" aria-label="Explore Mole Game">↗</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-expand">
+          <button type="button" id="toggleProjects" aria-expanded="false" aria-controls="projectGrid">
+            <span id="toggleProjectsText">VIEW ALL NINE PROJECTS</span>
+            <span class="expand-icon" aria-hidden="true">↘</span>
+          </button>
+          <p>05 additional projects in the archive</p>
+        </div>
       </div>
-      <aside class="profile-panel">
-       <div class="profile-panel-row">
-        <span>
-         University
-        </span>
-        <strong>
-         Ahsanullah University of Science and Technology
-        </strong>
-       </div>
-       <div class="profile-panel-row">
-        <span>
-         Discipline
-        </span>
-        <strong>
-         Electrical &amp; Electronic Engineering
-        </strong>
-       </div>
-       <div class="profile-panel-row">
-        <span>
-         Final CGPA
-        </span>
-        <strong>
-         3.64
-        </strong>
-       </div>
-       <div class="profile-panel-row">
-        <span>
-         Leadership
-        </span>
-        <strong>
-         Former Vice President &mdash; AUST Robotics Club
-        </strong>
-       </div>
-       <div class="profile-panel-row">
-        <span>
-         Interests
-        </span>
-        <strong>
-         Engineering &middot; Technology &middot; Energy &middot; Operations
-        </strong>
-       </div>
-      </aside>
-     </div>
-    </div>
-   </section>
-   <section class="section section-soft" id="experience">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       02
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section section-dark" id="capabilities">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-index">04 / CAPABILITIES</span>
+          <h2>The working <em>toolkit.</em></h2>
+          <p>Technical disciplines, software and professional capabilities developed through practical work.</p>
+        </div>
+
+        <div class="capabilities-editorial">
+          <div class="capability-row">
+            <span>01 / ENGINEERING</span>
+            <h3>Core technical disciplines</h3>
+            <p>Power Systems · Power System Protection · Circuit Analysis & Design · Embedded Systems · Robotics · Digital Electronics · Signal Processing · Measurement & Instrumentation</p>
+          </div>
+          <div class="capability-row">
+            <span>02 / SOFTWARE</span>
+            <h3>Programming & engineering tools</h3>
+            <p>MATLAB · Arduino Programming · Embedded C · Proteus · Cadence Virtuoso · DipTrace · COMSOL · AutoCAD · Tinkercad</p>
+          </div>
+          <div class="capability-row">
+            <span>03 / ANALYSIS</span>
+            <h3>Research & problem-solving</h3>
+            <p>Engineering Analysis · Data Analysis · Technical Troubleshooting · Research · Testing & Validation · Structured Problem Solving</p>
+          </div>
+          <div class="capability-row">
+            <span>04 / PRODUCTIVITY</span>
+            <h3>Documentation & communication</h3>
+            <p>MS Excel · MS Office · Technical Documentation · Presentation · Reporting · Technical Writing</p>
+          </div>
+          <div class="capability-row">
+            <span>05 / LEADERSHIP</span>
+            <h3>People & project execution</h3>
+            <p>Team Coordination · Project Planning · Task Delegation · Event Management · Cross-Functional Collaboration · Stakeholder Engagement</p>
+          </div>
+        </div>
       </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        EXPERIENCE
-       </p>
-       <h2>
-        Leading beyond
-        <span>
-         the classroom.
-        </span>
-       </h2>
-       <p>
-        Technical leadership, event execution, project
-              coordination and organizational experience across
-              engineering and professional communities.
-       </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education-section" id="education">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-index">05 / EDUCATION</span>
+          <h2>Academic <em>foundation.</em></h2>
+          <p>The academic path behind my engineering work.</p>
+        </div>
+
+        <div class="education-list">
+          <article class="education-entry">
+            <div class="education-logo"><img src="assets/education/aust-logo.png" alt="AUST logo" loading="lazy"></div>
+            <div class="education-content">
+              <span>2022 — 2026 / UNDERGRADUATE</span>
+              <h3>Ahsanullah University of Science and Technology</h3>
+              <p>BSc in Electrical & Electronic Engineering</p>
+            </div>
+            <div class="education-score">CGPA <strong>3.64</strong></div>
+          </article>
+
+          <article class="education-entry">
+            <div class="education-logo"><img src="assets/education/ccpc-logo.png" alt="Chittagong Cantonment Public College logo" loading="lazy"></div>
+            <div class="education-content">
+              <span>2019 — 2021 / HIGHER SECONDARY</span>
+              <h3>Chittagong Cantonment Public College</h3>
+              <p>Higher Secondary Certificate</p>
+            </div>
+            <div class="education-score">GPA <strong>5.00</strong></div>
+          </article>
+
+          <article class="education-entry">
+            <div class="education-logo"><img src="assets/education/hcpc-logo.png" alt="Halishahar Cantonment Public College logo" loading="lazy"></div>
+            <div class="education-content">
+              <span>2017 — 2019 / SECONDARY</span>
+              <h3>Halishahar Cantonment Public College</h3>
+              <p>Secondary School Certificate</p>
+            </div>
+            <div class="education-score">GPA <strong>5.00</strong></div>
+          </article>
+        </div>
       </div>
-     </div>
-     <div class="experience-grid">
-      <article class="experience-item">
-       <div class="experience-photo">
-        <img alt="AUST Robotics Club" src="assets/experience/robotics-club.jpg"/>
-       </div>
-       <div class="experience-info">
-        <div class="experience-top">
-         <p>
-          AUST ROBOTICS CLUB
-         </p>
-         <span>
-          JAN 2026 &mdash; JUL 2026
-         </span>
+    </section>
+
+    <!-- RECOGNITION -->
+    <section class="section recognition-section" id="recognition">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-index">06 / RECOGNITION</span>
+          <h2>Beyond the <em>brief.</em></h2>
+          <p>Selected achievements and leadership responsibilities.</p>
         </div>
-        <h3>
-         Vice President
-        </h3>
-        <ul>
-         <li>
-          Led technical and organizational activities involving robotics, embedded systems, workshops and engineering events.
-         </li>
-         <li>
-          Coordinated project teams and supported planning, implementation and technical execution.
-         </li>
-         <li>
-          Supervised collaboration across technical, organizing, design and promotional teams.
-         </li>
-         <li>
-          Supported event planning, participant engagement and engineering competitions.
-         </li>
-        </ul>
-       </div>
-      </article>
-      <article class="experience-item">
-       <div class="experience-photo">
-        <img alt="AIAA AUST Student Branch" src="assets/experience/aiaa.jpg"/>
-       </div>
-       <div class="experience-info">
-        <div class="experience-top">
-         <p>
-          AIAA AUST STUDENT BRANCH
-         </p>
-         <span>
-          DEC 2024 &mdash; JUN 2025
-         </span>
+
+        <div class="recognition-grid">
+          <article class="recognition-item">
+            <span>01 / COMPETITION</span>
+            <div class="recognition-symbol">↗</div>
+            <h3>1st Runner-Up</h3>
+            <p>Robo Soccer<br>AUST CSE Carnival</p>
+          </article>
+          <article class="recognition-item">
+            <span>02 / EVENT LEADERSHIP</span>
+            <div class="recognition-symbol">↗</div>
+            <h3>RoboMania 2.0</h3>
+            <p>Event Lead<br>AUST Robotics Club</p>
+          </article>
+          <article class="recognition-item">
+            <span>03 / EVENT LEADERSHIP</span>
+            <div class="recognition-symbol">↗</div>
+            <h3>ARC 2.0</h3>
+            <p>Segment Co-Lead<br>AUST Rover Challenge</p>
+          </article>
         </div>
-        <h3>
-         Organizing Director
-        </h3>
-        <ul>
-         <li>
-          Planned and executed seminars, workshops
-                  and engineering events.
-         </li>
-         <li>
-          Coordinated organizing, technical,
-                  design and promotional teams.
-         </li>
-         <li>
-          Managed participant communication,
-                  registration and event operations.
-         </li>
-         <li>
-          Supported task distribution,
-                  planning, timelines and logistics.
-         </li>
-        </ul>
-       </div>
-      </article>
-      <article class="experience-item">
-       <div class="experience-photo">
-        <img alt="Ulterior Engineering Ltd." src="assets/experience/ulterior-engineering.jpg"/>
-       </div>
-       <div class="experience-info">
-        <div class="experience-top">
-         <p>
-          ULTERIOR ENGINEERING LTD.
-         </p>
-         <span>
-          2024 &mdash; 2025
-         </span>
-        </div>
-        <h3>
-         Campus Partner
-        </h3>
-        <ul>
-         <li>
-          Represented the organization within
-                  the university community.
-         </li>
-         <li>
-          Supported student-industry communication
-                  and engagement.
-         </li>
-         <li>
-          Promoted engineering opportunities,
-                  initiatives and activities.
-         </li>
-        </ul>
-       </div>
-      </article>
-      <article class="experience-item">
-       <div class="experience-photo">
-        <img alt="Interactive Cares" src="assets/experience/interactive-cares.jpg"/>
-       </div>
-       <div class="experience-info">
-        <div class="experience-top">
-         <p>
-          INTERACTIVE CARES
-         </p>
-         <span>
-          2024 &mdash; 2025
-         </span>
-        </div>
-        <h3>
-         Brand Representative
-        </h3>
-        <ul>
-         <li>
-          Represented Interactive Cares within
-                  the university community.
-         </li>
-         <li>
-          Promoted educational programs and
-                  student-focused opportunities.
-         </li>
-         <li>
-          Supported student engagement and
-                  campus communication.
-         </li>
-        </ul>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="projects">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       03
       </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        SELECTED PROJECTS
-       </p>
-       <div class="projects-heading-row">
-        <div>
-         <h2>
-          Engineering in
-          <span>
-           practice.
-          </span>
-         </h2>
-         <p>
-          A collection of engineering projects covering
-              design, implementation, testing and analysis.
-         </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="section-shell">
+        <div class="contact-top">
+          <span>07 / CONTACT</span>
+          <span>AVAILABLE FOR PROFESSIONAL CONVERSATIONS</span>
         </div>
-        <div class="project-count">
-         <strong>
-          09
-         </strong>
-         <span>
-          PROJECTS
-         </span>
+
+        <h2>Have a problem<br>worth <em>solving?</em></h2>
+
+        <p class="contact-intro">
+          Interested in engineering, technology, energy, operations,
+          manufacturing and project-focused opportunities.
+          I'm open to conversations about how I can contribute.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:rafee7zawad1@gmail.com">
+            <span>01 / EMAIL</span><strong>rafee7zawad1@gmail.com</strong><b>↗</b>
+          </a>
+          <a href="https://www.linkedin.com/in/md-zawadul-islam-rafee-94316b234/" target="_blank" rel="noopener noreferrer">
+            <span>02 / LINKEDIN</span><strong>Professional profile</strong><b>↗</b>
+          </a>
+          <a href="https://wa.me/8801521777640" target="_blank" rel="noopener noreferrer">
+            <span>03 / WHATSAPP</span><strong>Send a message</strong><b>↗</b>
+          </a>
         </div>
-       </div>
+
+        <button type="button" class="copy-email" id="copyEmailBtn" data-email="rafee7zawad1@gmail.com">
+          COPY EMAIL ADDRESS <span aria-hidden="true">↗</span>
+        </button>
+        <p class="copy-status" id="copyEmailStatus" role="status" aria-live="polite"></p>
       </div>
-     </div>
-     <div class="featured-projects-grid" id="projectsGrid">
-      <!-- PROJECT 01 -->
-      <article class="featured-project-card">
-       <div class="featured-project-image">
-        <img alt="Obstacle Detecting and Object Handling Bot" loading="lazy" src="assets/projects/obstacle-bot/robot-front.jpg"/>
-        <span class="featured-project-number">
-         01
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         ROBOTICS / EMBEDDED SYSTEMS
-        </p>
-        <h3>
-         Obstacle Detecting &amp; Object Handling Bot
-        </h3>
-        <p>
-         Autonomous Arduino robot with obstacle sensing,
-            motor control and servo-based object handling.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          Arduino
-         </span>
-         <span>
-          Robotics
-         </span>
-         <span>
-          Automation
-         </span>
-        </div>
-        <a href="projects/obstacle-handling-bot.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- PROJECT 02 -->
-      <article class="featured-project-card">
-       <div class="featured-project-image">
-        <img alt="3-Level H-Bridge Inverter" loading="lazy" src="assets/projects/h-bridge-inverter/inverter-circuit.png"/>
-        <span class="featured-project-number">
-         02
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         POWER ELECTRONICS
-        </p>
-        <h3>
-         3-Level Cascaded H-Bridge Inverter
-        </h3>
-        <p>
-         Arduino-controlled MOSFET inverter generating
-            a three-level AC waveform from a 12 V DC source.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          PWM
-         </span>
-         <span>
-          MOSFET
-         </span>
-         <span>
-          DC&ndash;AC
-         </span>
-        </div>
-        <a href="projects/3-level-h-bridge-inverter.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- PROJECT 03 -->
-      <article class="featured-project-card">
-       <div class="featured-project-image">
-        <img alt="Induction Motor Protection System" loading="lazy" src="assets/projects/induction-motor-protection/motor-circuit.png"/>
-        <span class="featured-project-number">
-         03
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         POWER SYSTEM PROTECTION
-        </p>
-        <h3>
-         Single-Phase Induction Motor Protection
-        </h3>
-        <p>
-         Multi-sensor fault detection system with
-            automatic relay isolation and LCD alerts.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          Arduino
-         </span>
-         <span>
-          Sensors
-         </span>
-         <span>
-          Protection
-         </span>
-        </div>
-        <a href="projects/induction-motor-protection.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- PROJECT 04 -->
-      <article class="featured-project-card">
-       <div class="featured-project-image">
-        <img alt="Overload Protection System" loading="lazy" src="assets/projects/overload-protection/overload-hardware.jpg"/>
-        <span class="featured-project-number">
-         04
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         POWER SYSTEMS / PROTECTION
-        </p>
-        <h3>
-         Overload Detection &amp; Protection System
-        </h3>
-        <p>
-         Real-time current monitoring with automatic
-            relay tripping and fault indication.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          ACS712
-         </span>
-         <span>
-          Arduino
-         </span>
-         <span>
-          Relay
-         </span>
-        </div>
-        <a href="projects/overload-protection.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- HIDDEN PROJECT 05 -->
-      <article class="featured-project-card extra-project" hidden="">
-       <div class="featured-project-image">
-        <img alt="AM Receiver Hardware" loading="lazy" src="assets/projects/am-receiver/am-receiver-hardware.jpg"/>
-        <span class="featured-project-number">
-         05
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         COMMUNICATION ENGINEERING
-        </p>
-        <h3>
-         AM Receiver Design &amp; Implementation
-        </h3>
-        <p>
-         Analog receiver using LC tuning, diode detection,
-            transistor amplification and LM386 audio output.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          LC Tuning
-         </span>
-         <span>
-          LM386
-         </span>
-         <span>
-          Analog
-         </span>
-        </div>
-        <a href="projects/am-receiver.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- HIDDEN PROJECT 06 -->
-      <article class="featured-project-card extra-project" hidden="">
-       <div class="featured-project-image">
-        <img alt="Digital Voting System Hardware" loading="lazy" src="assets/projects/digital-voting/voting-hardware.jpg"/>
-        <span class="featured-project-number">
-         06
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         DIGITAL ELECTRONICS
-        </p>
-        <h3>
-         Digital Voting System
-        </h3>
-        <p>
-         Sequential-logic voting system with digital counters,
-            seven-segment displays and vote comparison.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          74LS90
-         </span>
-         <span>
-          Logic
-         </span>
-         <span>
-          Display
-         </span>
-        </div>
-        <a href="projects/digital-voting-system.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- HIDDEN PROJECT 07 -->
-      <article class="featured-project-card extra-project" hidden="">
-       <div class="featured-project-image">
-        <img alt="AR Frequency Estimation Results" loading="lazy" src="assets/projects/ar-frequency/pic2.png"/>
-        <span class="featured-project-number">
-         07
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         MATLAB / SIGNAL PROCESSING
-        </p>
-        <h3>
-         AR Frequency Estimation of Voice Signal
-        </h3>
-        <p>
-         MATLAB-based frequency estimation using Burg,
-            Yule-Walker and Levinson-Durbin methods.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          MATLAB
-         </span>
-         <span>
-          DSP
-         </span>
-         <span>
-          Analysis
-         </span>
-        </div>
-        <a href="projects/ar-frequency-estimation.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- HIDDEN PROJECT 08 -->
-      <article class="featured-project-card extra-project" hidden="">
-       <div class="featured-project-image">
-        <img alt="FSR Force Measurement System" loading="lazy" src="assets/projects/fsr-force/fsr-hardware.jpg"/>
-        <span class="featured-project-number">
-         08
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         INSTRUMENTATION
-        </p>
-        <h3>
-         Applied Force Measurement Using FSR
-        </h3>
-        <p>
-         Force-sensitive resistor measurement with
-            analog signal conditioning and LED indication.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          FSR
-         </span>
-         <span>
-          LM3914
-         </span>
-         <span>
-          Sensors
-         </span>
-        </div>
-        <a href="projects/fsr-force-measurement.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-      <!-- HIDDEN PROJECT 09 -->
-      <article class="featured-project-card extra-project" hidden="">
-       <div class="featured-project-image">
-        <img alt="MATLAB Mole Game" loading="lazy" src="assets/projects/mole-game/mole-game-screen-1.png"/>
-        <span class="featured-project-number">
-         09
-        </span>
-       </div>
-       <div class="featured-project-content">
-        <p class="featured-project-category">
-         MATLAB / PROGRAMMING
-        </p>
-        <h3>
-         Mole Game &mdash; MATLAB Application
-        </h3>
-        <p>
-         Interactive MATLAB application featuring
-            randomized targets, scoring and event handling.
-        </p>
-        <div class="featured-project-tags">
-         <span>
-          MATLAB
-         </span>
-         <span>
-          GUI
-         </span>
-         <span>
-          Programming
-         </span>
-        </div>
-        <a href="projects/mole-game.html">
-         Explore Project
-         <span>
-          &nearrow;
-         </span>
-        </a>
-       </div>
-      </article>
-     </div>
-     <!-- VIEW ALL BUTTON -->
-     <div class="projects-more-wrap">
-      <button aria-controls="projectsGrid" aria-expanded="false" class="projects-more-button" id="toggleProjects" type="button">
-       <span class="projects-more-label">
-        View All 9 Projects
-       </span>
-       <span aria-hidden="true" class="projects-more-arrow">
-        &darr;
-       </span>
-      </button>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="capabilities">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       04
-      </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        CAPABILITIES
-       </p>
-       <h2>
-        Technical depth.
-        <span>
-         Transferable strength.
-        </span>
-       </h2>
-       <p>
-        Engineering tools and professional capabilities
-              developed through technical projects, academic work,
-              leadership and collaborative experience.
-       </p>
-      </div>
-     </div>
-     <div class="capability-grid">
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <rect height="10" rx="2" width="10" x="7" y="7">
-          </rect>
-          <path d="M9 1v3">
-          </path>
-          <path d="M15 1v3">
-          </path>
-          <path d="M9 20v3">
-          </path>
-          <path d="M15 20v3">
-          </path>
-          <path d="M20 9h3">
-          </path>
-          <path d="M20 14h3">
-          </path>
-          <path d="M1 9h3">
-          </path>
-          <path d="M1 14h3">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         01
-        </span>
-       </div>
-       <h3>
-        Engineering &amp; Technical
-       </h3>
-       <div class="capability-list">
-        <span>
-         Power Systems
-        </span>
-        <span>
-         Power System Protection
-        </span>
-        <span>
-         Circuit Analysis
-        </span>
-        <span>
-         Circuit Design
-        </span>
-        <span>
-         Embedded Systems
-        </span>
-        <span>
-         Robotics
-        </span>
-        <span>
-         Digital Electronics
-        </span>
-        <span>
-         Signal Processing
-        </span>
-        <span>
-         Instrumentation
-        </span>
-       </div>
-      </article>
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <path d="m8 9-3 3 3 3">
-          </path>
-          <path d="m16 9 3 3-3 3">
-          </path>
-          <path d="m14 5-4 14">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         02
-        </span>
-       </div>
-       <h3>
-        Programming &amp; Engineering Tools
-       </h3>
-       <div class="capability-list">
-        <span>
-         MATLAB
-        </span>
-        <span>
-         Arduino Programming
-        </span>
-        <span>
-         Embedded C
-        </span>
-        <span>
-         Proteus
-        </span>
-        <span>
-         Cadence Virtuoso
-        </span>
-        <span>
-         DipTrace
-        </span>
-        <span>
-         COMSOL
-        </span>
-        <span>
-         AutoCAD
-        </span>
-        <span>
-         Tinkercad
-        </span>
-       </div>
-      </article>
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <path d="M3 3v18h18">
-          </path>
-          <path d="m7 16 4-5 4 3 5-7">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         03
-        </span>
-       </div>
-       <h3>
-        Analysis &amp; Problem Solving
-       </h3>
-       <div class="capability-list">
-        <span>
-         Analytical Thinking
-        </span>
-        <span>
-         Structured Problem Solving
-        </span>
-        <span>
-         Engineering Analysis
-        </span>
-        <span>
-         Data Analysis
-        </span>
-        <span>
-         Troubleshooting
-        </span>
-        <span>
-         Research
-        </span>
-        <span>
-         Testing &amp; Validation
-        </span>
-        <span>
-         Decision Making
-        </span>
-       </div>
-      </article>
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <rect height="13" rx="2" width="18" x="3" y="7">
-          </rect>
-          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-          </path>
-          <path d="M3 12h18">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         04
-        </span>
-       </div>
-       <h3>
-        Business &amp; Productivity
-       </h3>
-       <div class="capability-list">
-        <span>
-         MS Excel
-        </span>
-        <span>
-         MS Office
-        </span>
-        <span>
-         Technical Documentation
-        </span>
-        <span>
-         Presentation
-        </span>
-        <span>
-         Technical Writing
-        </span>
-        <span>
-         Reporting
-        </span>
-       </div>
-      </article>
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <circle cx="9" cy="7" r="4">
-          </circle>
-          <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2">
-          </path>
-          <path d="M17 11a4 4 0 0 1 5 4v2">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         05
-        </span>
-       </div>
-       <h3>
-        Leadership &amp; Project Execution
-       </h3>
-       <div class="capability-list">
-        <span>
-         Technical Leadership
-        </span>
-        <span>
-         Project Coordination
-        </span>
-        <span>
-         Planning
-        </span>
-        <span>
-         Task Delegation
-        </span>
-        <span>
-         Team Management
-        </span>
-        <span>
-         Event Management
-        </span>
-        <span>
-         Project Execution
-        </span>
-       </div>
-      </article>
-      <article class="capability-card">
-       <div class="capability-top">
-        <span class="capability-icon">
-         <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z">
-          </path>
-          <path d="M8 9h8">
-          </path>
-          <path d="M8 13h5">
-          </path>
-         </svg>
-        </span>
-        <span class="capability-number">
-         06
-        </span>
-       </div>
-       <h3>
-        Communication &amp; Collaboration
-       </h3>
-       <div class="capability-list">
-        <span>
-         Cross-Functional Collaboration
-        </span>
-        <span>
-         Team Communication
-        </span>
-        <span>
-         Stakeholder Engagement
-        </span>
-        <span>
-         Participant Engagement
-        </span>
-        <span>
-         Professional Communication
-        </span>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section section-soft" id="education">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       05
-      </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        EDUCATION
-       </p>
-       <h2>
-        Academic
-        <span>
-         foundation.
-        </span>
-       </h2>
-       <p>
-        A consistent academic journey in science,
-          technology and electrical engineering.
-       </p>
-      </div>
-     </div>
-     <div class="education-list">
-      <!-- AUST -->
-      <article class="education-item">
-       <div class="education-logo">
-        <img alt="Ahsanullah University of Science and Technology logo" src="assets/education/aust-logo.png"/>
-       </div>
-       <div class="education-year">
-        2022 &mdash; 2026
-       </div>
-       <div class="education-detail">
-        <h3>
-         Ahsanullah University of Science and Technology
-        </h3>
-        <p>
-         BSc in Electrical &amp; Electronic Engineering
-        </p>
-       </div>
-       <div class="education-result">
-        CGPA 3.64
-       </div>
-      </article>
-      <!-- CCPC -->
-      <article class="education-item">
-       <div class="education-logo">
-        <img alt="Chittagong Cantonment Public College logo" src="assets/education/ccpc-logo.png"/>
-       </div>
-       <div class="education-year">
-        2019 &mdash; 2021
-       </div>
-       <div class="education-detail">
-        <h3>
-         Chittagong Cantonment Public College
-        </h3>
-        <p>
-         Higher Secondary Certificate
-        </p>
-       </div>
-       <div class="education-result">
-        GPA 5.00
-       </div>
-      </article>
-      <!-- HCPC -->
-      <article class="education-item">
-       <div class="education-logo">
-        <img alt="Halishahar Cantonment Public College logo" src="assets/education/hcpc-logo.png"/>
-       </div>
-       <div class="education-year">
-        2017 &mdash; 2019
-       </div>
-       <div class="education-detail">
-        <h3>
-         Halishahar Cantonment Public College
-        </h3>
-        <p>
-         Secondary School Certificate
-        </p>
-       </div>
-       <div class="education-result">
-        GPA 5.00
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section section-soft" id="recognition">
-    <div class="container">
-     <div class="section-intro">
-      <div class="section-code">
-       06
-      </div>
-      <div class="section-intro-main">
-       <p class="section-eyebrow">
-        RECOGNITION
-       </p>
-       <h2>
-        Selected
-        <span>
-         milestones.
-        </span>
-       </h2>
-       <p>
-        Competition achievement and leadership contributions
-              across engineering activities and student initiatives.
-       </p>
-      </div>
-     </div>
-     <div class="recognition-grid">
-      <article class="recognition-card">
-       <span class="recognition-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <path d="M8 21h8">
-         </path>
-         <path d="M12 17v4">
-         </path>
-         <path d="M7 4h10v5a5 5 0 0 1-10 0V4z">
-         </path>
-         <path d="M5 6H3a2 2 0 0 0 2 4">
-         </path>
-         <path d="M19 6h2a2 2 0 0 1-2 4">
-         </path>
-        </svg>
-       </span>
-       <p>
-        COMPETITION
-       </p>
-       <h3>
-        1st Runner-Up
-       </h3>
-       <span class="recognition-description">
-        Robo Soccer &mdash; AUST CSE Carnival
-       </span>
-      </article>
-      <article class="recognition-card">
-       <span class="recognition-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <path d="M5 21V4">
-         </path>
-         <path d="M5 5h11l-2 4 2 4H5">
-         </path>
-        </svg>
-       </span>
-       <p>
-        LEADERSHIP
-       </p>
-       <h3>
-        RoboMania 2.0
-       </h3>
-       <span class="recognition-description">
-        Lead
-       </span>
-      </article>
-      <article class="recognition-card">
-       <span class="recognition-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <circle cx="12" cy="8" r="4">
-         </circle>
-         <path d="M8 12l-2 9 6-3 6 3-2-9">
-         </path>
-        </svg>
-       </span>
-       <p>
-        LEADERSHIP
-       </p>
-       <h3>
-        ARC 2.0
-       </h3>
-       <span class="recognition-description">
-        Segment Co-Lead
-       </span>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="contact-section" id="contact">
-    <div class="container contact-layout">
-     <div class="contact-copy">
-      <p class="section-eyebrow">
-       LET'S CONNECT
-      </p>
-      <h2>
-       Open to meaningful
-            professional opportunities.
-      </h2>
-      <p>
-       I am interested in graduate roles, internships,
-            technical opportunities and multidisciplinary positions
-            across engineering, technology, energy, manufacturing,
-            operations and project-focused environments.
-      </p>
-     </div>
-     <div class="contact-actions">
-      <a class="contact-card" href="mailto:rafee7zawad1@gmail.com">
-       <span class="contact-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <rect height="14" rx="2" width="18" x="3" y="5">
-         </rect>
-         <path d="m3 7 9 6 9-6">
-         </path>
-        </svg>
-       </span>
-       <div>
-        <small>
-         EMAIL
-        </small>
-        <strong>
-         Get in touch
-        </strong>
-       </div>
-       <span class="contact-arrow">
-        &nearrow;
-       </span>
-      </a>
-      <a class="contact-card" href="https://www.linkedin.com/in/md-zawadul-islam-rafee-94316b234/" rel="noopener noreferrer" target="_blank">
-       <span class="contact-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <rect height="16" rx="2" width="16" x="4" y="4">
-         </rect>
-         <path d="M8 10v6">
-         </path>
-         <path d="M8 8h.01">
-         </path>
-         <path d="M12 16v-3a3 3 0 0 1 6 0v3">
-         </path>
-         <path d="M12 10v6">
-         </path>
-        </svg>
-       </span>
-       <div>
-        <small>
-         LINKEDIN
-        </small>
-        <strong>
-         Professional profile
-        </strong>
-       </div>
-       <span class="contact-arrow">
-        &nearrow;
-       </span>
-      </a>
-      <a class="contact-card" href="https://wa.me/8801521777640" rel="noopener noreferrer" target="_blank">
-       <span class="contact-icon">
-        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-         <path d="M21 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.3-4.8A8.5 8.5 0 1 1 21 11.5z">
-         </path>
-         <path d="M8.6 8.4c.4 2 3 4.6 5 5">
-         </path>
-        </svg>
-       </span>
-       <div>
-        <small>
-         WHATSAPP
-        </small>
-        <strong>
-         Send a message
-        </strong>
-       </div>
-       <span class="contact-arrow">
-        &nearrow;
-       </span>
-      </a>
-      <button aria-label="Copy email address" class="copy-email-btn" data-email="rafee7zawad1@gmail.com" id="copyEmailBtn" type="button">
-       <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18">
-        <rect height="12" rx="2" width="12" x="8" y="8">
-        </rect>
-        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2">
-        </path>
-       </svg>
-       <span>
-        Copy Email Address
-       </span>
-      </button>
-      <p aria-live="polite" class="copy-email-status" id="copyEmailStatus" role="status">
-      </p>
-     </div>
-    </div>
-   </section>
+    </section>
   </main>
-  <!-- =========================
-       FOOTER
-  ========================== -->
-  <footer class="footer">
-   <div class="container footer-layout">
-    <p>
-     &copy; 2026 Md. Zawadul Islam
-    </p>
-    <p>
-     Engineering / Technology / Leadership
-    </p>
-   </div>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <a href="#home" class="footer-brand">Z<span>/</span></a>
+      <span>© 2026 MD. ZAWADUL ISLAM</span>
+      <span>ENGINEERED WITH INTENTION.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
   </footer>
-  <div aria-hidden="true" aria-label="Project image preview" aria-modal="true" class="image-lightbox" hidden="" id="imageLightbox" role="dialog">
-   <button aria-label="Close image preview" class="lightbox-close" id="lightboxClose" type="button">
-    &times;
-   </button>
-   <img alt="Expanded project preview" id="lightboxImage"/>
-   <p id="lightboxCaption">
-   </p>
-  </div>
-  <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button">
-   &uarr;
-  </button>
-  <script src="script.js">
-  </script>
- </body>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+</body>
 </html>
