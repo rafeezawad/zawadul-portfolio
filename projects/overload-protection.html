@@ -1,1 +1,74 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Overload Detection &amp; Protection System | Md. Zawadul Islam</title><link rel="icon" type="image/png" href="../assets/images/favicon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="project-page.css"></head><body><header class="header"><nav class="navbar container"><a href="../index.html" class="logo">ZAWADUL <span>/ PORTFOLIO</span></a><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../index.html#profile">Profile</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#capabilities">Capabilities</a></li><li><a href="../index.html#contact">Contact</a></li></ul><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button></nav></header><main class="project-page"><div class="container"><a href="../index.html#projects" class="back-link">← Back to Projects</a><section class="project-hero"><p class="project-hero-label">POWER SYSTEMS / PROTECTION</p><h1>Overload Detection & Protection System</h1><p class="project-hero-description">An Arduino-based protection system using ACS712 current sensing, relay isolation, buzzer indication and real-time LCD monitoring.</p><div class="project-meta"><span>Arduino Uno</span><span>ACS712</span><span>Relay Protection</span><span>I²C LCD</span><span>700 mA Threshold</span></div></section><div class="project-detail-grid"><div class='detail-card'><h3>COURSE</h3><p>EEE 4154 — Power System II Lab</p></div><div class='detail-card'><h3>PROTECTION</h3><p>Overload / Overcurrent</p></div><div class='detail-card'><h3>TRIP THRESHOLD</h3><p>700 mA</p></div><div class='detail-card'><h3>CONTROL</h3><p>Arduino Uno</p></div></div><section class='project-section'><p class='project-section-number'>01 / OVERVIEW</p><h2>Project Overview</h2><p>A low-voltage overload protection system that continuously measures load current and isolates the load when current exceeds a 700 mA threshold. The Arduino also drives a buzzer and I²C LCD status display.</p></section><section class='project-section'><p class='project-section-number'>02 / PROJECT MEDIA</p><h2>Hardware & Report</h2><div class='project-gallery cover'><figure><img src='../assets/projects/overload-protection/overload-hardware.jpg' alt='Overload protection hardware'><figcaption>Hardware Implementation</figcaption></figure></div><div class='project-file-buttons'><a class='project-file-button' href='../assets/projects/overload-protection/overload-protection-report.docx' target='_blank' rel='noopener noreferrer'>View Project Report</a></div></section><section class='project-section'><p class='project-section-number'>03 / COMPONENTS</p><h2>Main Components</h2><div class='component-grid'><div class='component'><strong>ACS712 Current Sensor</strong><span>Hall-effect current sensing.</span></div><div class='component'><strong>Arduino Uno</strong><span>Signal processing and control.</span></div><div class='component'><strong>Relays</strong><span>Load isolation during overload.</span></div><div class='component'><strong>Buzzer</strong><span>Fault indication.</span></div><div class='component'><strong>I²C LCD</strong><span>Real-time current and status display.</span></div><div class='component'><strong>Transformer</strong><span>Steps down the AC supply.</span></div><div class='component'><strong>1N4007 + Capacitor</strong><span>Rectification and filtering.</span></div><div class='component'><strong>7805 Regulator</strong><span>Regulated 5 V supply.</span></div></div></section><section class='project-section'><p class='project-section-number'>04 / WORKING PRINCIPLE</p><h2>Protection Sequence</h2><div class='workflow'><div class='workflow-step'><span class='workflow-number'>01</span><p>Low-voltage DC supply is produced through transformer, rectifier, filter and regulator.</p></div><div class='workflow-step'><span class='workflow-number'>02</span><p>ACS712 measures current in series with the load.</p></div><div class='workflow-step'><span class='workflow-number'>03</span><p>Arduino converts the sensor output into a current value.</p></div><div class='workflow-step'><span class='workflow-number'>04</span><p>Measured current is compared with the 700 mA threshold.</p></div><div class='workflow-step'><span class='workflow-number'>05</span><p>Normal current keeps the system operational and visible on the LCD.</p></div><div class='workflow-step'><span class='workflow-number'>06</span><p>Overload deactivates both relays, activates the buzzer and shows a fault message.</p></div><div class='workflow-step'><span class='workflow-number'>07</span><p>Fault state remains latched until manual restoration.</p></div></div></section><section class='project-section'><p class='project-section-number'>05 / CALCULATION</p><h2>Load Current Analysis</h2><div class='formula-box'><div class='formula'>I = P / V</div><p>100 W at 220 V ≈ 0.45 A. Two 100 W bulbs ≈ 0.91 A, which exceeds the 0.7 A threshold.</p></div></section><section class='project-section'><p class='project-section-number'>06 / TESTING</p><h2>Experimental Results</h2><div class='data-table-wrapper'><table class='data-table'><tr><th>Condition</th><th>Power</th><th>Calculated</th><th>Measured</th><th>Status</th></tr><tr><td>No load</td><td>0 W</td><td>0.00 A</td><td>0.02 A</td><td>Normal</td></tr><tr><td>1 bulb</td><td>100 W</td><td>0.45 A</td><td>0.43 A</td><td>Normal</td></tr><tr><td>2 bulbs</td><td>200 W</td><td>0.91 A</td><td>0.88 A</td><td>Fault Detected</td></tr></table></div></section><section class='project-section'><p class='project-section-number'>07 / LIMITATIONS</p><h2>Limitations</h2><div class='challenge-card'><ul><li>Current range depends on sensor rating.</li><li>Short-circuit detection is not implemented.</li><li>No time-delay protection is implemented.</li><li>Fault reset is manual.</li><li>Accuracy depends on sensor calibration.</li></ul></div></section><section class='project-section'><p class='project-section-number'>08 / IMPROVEMENTS</p><h2>Future Improvements</h2><div class='result-card'><ul><li>Add time-delay overcurrent protection.</li><li>Add controlled automatic reset.</li><li>Improve calibration accuracy.</li><li>Expand to additional protection functions.</li></ul></div></section><div class="project-end"><a href="../index.html#projects">← Back to All Projects</a></div></div></main><footer class="footer"><div class="container footer-layout"><p>© 2026 Md. Zawadul Islam</p><p>Electrical & Electronic Engineering</p></div></footer><script src="../script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overload Protection | Zawadul</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="project-style.css">
+<script src="project-script.js" defer></script></head><body>
+<header class="project-site-header"><div class="project-nav-inner">
+<a class="project-brand" href="../index.html"><span class="project-brand-mark">Z<span>/</span></span><span class="project-brand-name">ZAWADUL<small>ENGINEERING INDEX</small></span></a>
+<nav class="project-navigation" id="projectNavigation" aria-label="Navigation"><a href="../index.html">Home</a><a href="../index.html#profile">Profile</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#lab">Lab</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+<a class="project-nav-back" href="../index.html#projects">ALL PROJECTS ↗</a><button class="project-menu-toggle" id="projectMenuToggle" type="button" aria-label="Open navigation" aria-controls="projectNavigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main class="project-page"><div class="container">
+<a class="back-link" href="../index.html#projects">← BACK TO PROJECT ARCHIVE</a>
+<section class="project-hero"><p class="project-hero-label">P—04 / POWER SYSTEMS / PROTECTION</p>
+<h1>Overload Detection & Protection System</h1>
+<p class="project-hero-description">An Arduino-based protection system using ACS712 current sensing, relay isolation, buzzer indication and real-time LCD monitoring.</p>
+<div class="project-meta"><span>Arduino Uno</span><span>ACS712</span><span>Relay Protection</span><span>I²C LCD</span><span>700 mA Threshold</span></div></section>
+
+<div class="project-detail-grid">
+<div class="detail-card"><h3>COURSE</h3><p>EEE 4154 — Power System II Lab</p></div>
+<div class="detail-card"><h3>PROTECTION</h3><p>Overload / Overcurrent</p></div>
+<div class="detail-card"><h3>TRIP THRESHOLD</h3><p>700 mA</p></div>
+<div class="detail-card"><h3>CONTROL</h3><p>Arduino Uno</p></div>
+</div>
+
+<section class="project-section"><p class="project-section-number">01 / OVERVIEW</p><h2>Project Overview</h2><p>A low-voltage overload protection system that continuously measures load current and isolates the load when current exceeds a 700 mA threshold. The Arduino also drives a buzzer and I²C LCD status display.</p></section>
+
+<section class="project-section"><p class="project-section-number">02 / PROJECT MEDIA</p><h2>Hardware & Report</h2>
+<div class="project-gallery cover"><figure><img src="../assets/projects/overload-protection/overload-hardware.jpg" alt="Overload protection hardware" loading="lazy"><figcaption>Hardware Implementation</figcaption></figure></div>
+<div class="project-file-buttons"><a class="project-file-button" href="../assets/projects/overload-protection/overload-protection-report.docx" target="_blank" rel="noopener noreferrer">OPEN WORD REPORT ↗</a></div>
+</section>
+
+<section class="project-section"><p class="project-section-number">03 / COMPONENTS</p><h2>Main Components</h2><div class="component-grid">
+<div class="component"><strong>ACS712 Current Sensor</strong><span>Hall-effect current sensing.</span></div>
+<div class="component"><strong>Arduino Uno</strong><span>Signal processing and control.</span></div>
+<div class="component"><strong>Relays</strong><span>Load isolation during overload.</span></div>
+<div class="component"><strong>Buzzer</strong><span>Fault indication.</span></div>
+<div class="component"><strong>I²C LCD</strong><span>Real-time current and status display.</span></div>
+<div class="component"><strong>Transformer</strong><span>Steps down the AC supply.</span></div>
+<div class="component"><strong>1N4007 + Capacitor</strong><span>Rectification and filtering.</span></div>
+<div class="component"><strong>7805 Regulator</strong><span>Regulated 5 V supply.</span></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">04 / WORKING PRINCIPLE</p><h2>Protection Sequence</h2><div class="workflow">
+<div class="workflow-step"><span class="workflow-number">01</span><p>Low-voltage DC supply is produced through transformer, rectifier, filter and regulator.</p></div>
+<div class="workflow-step"><span class="workflow-number">02</span><p>ACS712 measures current in series with the load.</p></div>
+<div class="workflow-step"><span class="workflow-number">03</span><p>Arduino converts the sensor output into a current value.</p></div>
+<div class="workflow-step"><span class="workflow-number">04</span><p>Measured current is compared with the 700 mA threshold.</p></div>
+<div class="workflow-step"><span class="workflow-number">05</span><p>Normal current keeps the system operational and visible on the LCD.</p></div>
+<div class="workflow-step"><span class="workflow-number">06</span><p>Overload deactivates both relays, activates the buzzer and shows a fault message.</p></div>
+<div class="workflow-step"><span class="workflow-number">07</span><p>Fault state remains latched until manual restoration.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">05 / CALCULATION</p><h2>Load Current Analysis</h2><div class="formula-box"><div class="formula">I = P / V</div><p>100 W at 220 V ≈ 0.45 A. Two 100 W bulbs ≈ 0.91 A, exceeding the 0.7 A threshold.</p></div></section>
+
+<section class="project-section"><p class="project-section-number">06 / TESTING</p><h2>Experimental Results</h2>
+<div class="data-table-wrapper"><table class="data-table">
+<thead><tr><th>Condition</th><th>Power</th><th>Calculated</th><th>Measured</th><th>Status</th></tr></thead>
+<tbody><tr><td>No load</td><td>0 W</td><td>0.00 A</td><td>0.02 A</td><td>Normal</td></tr>
+<tr><td>1 bulb</td><td>100 W</td><td>0.45 A</td><td>0.43 A</td><td>Normal</td></tr>
+<tr><td>2 bulbs</td><td>200 W</td><td>0.91 A</td><td>0.88 A</td><td>Fault Detected</td></tr></tbody>
+</table></div></section>
+
+<section class="project-section"><p class="project-section-number">07 / LIMITATIONS</p><h2>Limitations</h2><div class="challenge-card"><ul>
+<li>Current range depends on sensor rating.</li><li>Short-circuit detection is not implemented.</li><li>No time-delay protection is implemented.</li><li>Fault reset is manual.</li><li>Accuracy depends on sensor calibration.</li>
+</ul></div></section>
+
+<section class="project-section"><p class="project-section-number">08 / IMPROVEMENTS</p><h2>Future Improvements</h2><div class="result-card"><ul><li>Add time-delay overcurrent protection.</li><li>Add controlled automatic reset.</li><li>Improve calibration accuracy.</li><li>Expand to additional protection functions.</li></ul></div></section>
+<div class="project-end"><a href="../index.html#projects">← BACK TO ALL PROJECTS</a></div>
+</div></main>
+<footer class="project-site-footer"><div class="project-footer-inner"><a class="project-footer-logo" href="../index.html">Z<span>/</span></a><span>© 2026 MD. ZAWADUL ISLAM</span><a href="../index.html#projects">PROJECT ARCHIVE ↗</a></div></footer>
+<dialog class="project-lightbox" id="projectLightbox"><div class="project-lightbox-toolbar"><span id="projectLightboxTitle">PROJECT IMAGE</span><button id="projectLightboxClose" type="button">CLOSE ×</button></div><div class="project-lightbox-content"><button id="projectImagePrevious" type="button" aria-label="Previous image">←</button><img id="projectLightboxImage" alt="Expanded image"><button id="projectImageNext" type="button" aria-label="Next image">→</button></div><p id="projectImageCount"></p></dialog>
+</body></html>

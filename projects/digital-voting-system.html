@@ -1,1 +1,81 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Digital Voting System Using Sequential Logic Circuits | Md. Zawadul Islam</title><link rel="icon" type="image/png" href="../assets/images/favicon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="project-page.css"></head><body><header class="header"><nav class="navbar container"><a href="../index.html" class="logo">ZAWADUL <span>/ PORTFOLIO</span></a><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../index.html#profile">Profile</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#capabilities">Capabilities</a></li><li><a href="../index.html#contact">Contact</a></li></ul><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button></nav></header><main class="project-page"><div class="container"><a href="../index.html#projects" class="back-link">← Back to Projects</a><section class="project-hero"><p class="project-hero-label">DIGITAL ELECTRONICS / SEQUENTIAL LOGIC</p><h1>Digital Voting System Using Sequential Logic Circuits</h1><p class="project-hero-description">A hardware voting system using counters, seven-segment decoders, debounced switches and comparator logic to count and compare votes in real time.</p><div class="project-meta"><span>74LS90</span><span>74LS47</span><span>74LS83</span><span>74HC85</span><span>Seven-Segment</span></div></section><div class="project-detail-grid"><div class='detail-card'><h3>COURSE</h3><p>EEE 3104 — Digital Electronics-1 Lab</p></div><div class='detail-card'><h3>SYSTEM</h3><p>Sequential Logic Voting</p></div><div class='detail-card'><h3>DISPLAY</h3><p>Seven-Segment Tally</p></div><div class='detail-card'><h3>COMPARISON</h3><p>74HC85 Logic</p></div></div><section class='project-section'><p class='project-section-number'>01 / OVERVIEW</p><h2>Project Overview</h2><p>A sequential-logic voting system that registers, counts, displays and compares candidate votes in real time. Debounced switches feed counters, decoders drive seven-segment displays and comparator logic identifies the highest count.</p></section><section class='project-section'><p class='project-section-number'>02 / PROJECT MEDIA</p><h2>Hardware & Circuit</h2><div class='project-gallery '><figure><img src='../assets/projects/digital-voting/voting-hardware.jpg' alt='Digital voting breadboard hardware'><figcaption>Breadboard Hardware</figcaption></figure><figure><img src='../assets/projects/digital-voting/circuit-diagram.png' alt='Digital voting circuit diagram'><figcaption>Circuit Design</figcaption></figure></div><div class='project-file-buttons'><a class='project-file-button' href='../assets/projects/digital-voting/digital-voting-report.pdf' target='_blank' rel='noopener noreferrer'>View Project Report</a></div></section><section class='project-section'><p class='project-section-number'>03 / OBJECTIVES</p><h2>Project Objectives</h2><div class='result-card'><ul><li>Design a digital voting system using logic circuits.</li><li>Implement counting for each candidate.</li><li>Display vote counts on seven-segment displays.</li><li>Use debounced switches for accurate registration.</li></ul></div></section><section class='project-section'><p class='project-section-number'>04 / COMPONENTS</p><h2>Main Components</h2><div class='component-grid'><div class='component'><strong>74LS90</strong><span>Decade counter for candidate votes.</span></div><div class='component'><strong>74LS47</strong><span>BCD-to-seven-segment decoder.</span></div><div class='component'><strong>74LS83</strong><span>4-bit binary adder included in the logic design.</span></div><div class='component'><strong>74HC85</strong><span>4-bit comparator for vote comparison.</span></div><div class='component'><strong>Seven-Segment Displays</strong><span>Real-time vote tally display.</span></div><div class='component'><strong>Push Buttons</strong><span>Vote input with debouncing.</span></div><div class='component'><strong>LEDs</strong><span>Status/highest-vote indication.</span></div><div class='component'><strong>5 V Supply</strong><span>Powers the logic circuit.</span></div></div></section><section class='project-section'><p class='project-section-number'>05 / WORKING PRINCIPLE</p><h2>Voting Logic</h2><div class='workflow'><div class='workflow-step'><span class='workflow-number'>01</span><p>Voter presses the candidate button.</p></div><div class='workflow-step'><span class='workflow-number'>02</span><p>Debounced input creates one clock pulse.</p></div><div class='workflow-step'><span class='workflow-number'>03</span><p>74LS90 increments the candidate count.</p></div><div class='workflow-step'><span class='workflow-number'>04</span><p>Counter outputs the count in BCD.</p></div><div class='workflow-step'><span class='workflow-number'>05</span><p>74LS47 converts BCD to seven-segment signals.</p></div><div class='workflow-step'><span class='workflow-number'>06</span><p>Display shows the updated tally.</p></div><div class='workflow-step'><span class='workflow-number'>07</span><p>74HC85 compares candidate counts.</p></div><div class='workflow-step'><span class='workflow-number'>08</span><p>Reset clears all counters.</p></div></div></section><section class='project-section'><p class='project-section-number'>06 / OBSERVATIONS</p><h2>Testing & Observations</h2><div class='result-card'><ul><li>Votes were recorded accurately.</li><li>Seven-segment displays showed correct values.</li><li>Debouncing prevented false multiple counts.</li><li>Reset cleared all counters.</li><li>Comparator identified the highest vote count correctly.</li></ul></div></section><section class='project-section'><p class='project-section-number'>07 / LIMITATIONS</p><h2>Limitations</h2><div class='challenge-card'><ul><li>No voter authentication.</li><li>Limited scalability for many candidates.</li><li>No non-volatile vote retention.</li><li>Best suited to small-scale demonstration.</li></ul></div></section><section class='project-section'><p class='project-section-number'>08 / IMPROVEMENTS</p><h2>Future Improvements</h2><div class='result-card'><ul><li>Use a microcontroller or FPGA for scalability.</li><li>Add voter authentication.</li><li>Add EEPROM/non-volatile storage.</li><li>Extend toward secure remote voting.</li></ul></div></section><div class="project-end"><a href="../index.html#projects">← Back to All Projects</a></div></div></main><footer class="footer"><div class="container footer-layout"><p>© 2026 Md. Zawadul Islam</p><p>Electrical & Electronic Engineering</p></div></footer><script src="../script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Voting System | Zawadul</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="project-style.css">
+<script src="project-script.js" defer></script></head><body>
+<header class="project-site-header"><div class="project-nav-inner">
+<a class="project-brand" href="../index.html"><span class="project-brand-mark">Z<span>/</span></span><span class="project-brand-name">ZAWADUL<small>ENGINEERING INDEX</small></span></a>
+<nav class="project-navigation" id="projectNavigation" aria-label="Navigation"><a href="../index.html">Home</a><a href="../index.html#profile">Profile</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#lab">Lab</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+<a class="project-nav-back" href="../index.html#projects">ALL PROJECTS ↗</a><button class="project-menu-toggle" id="projectMenuToggle" type="button" aria-label="Open navigation" aria-controls="projectNavigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main class="project-page"><div class="container">
+<a class="back-link" href="../index.html#projects">← BACK TO PROJECT ARCHIVE</a>
+<section class="project-hero"><p class="project-hero-label">P—06 / DIGITAL ELECTRONICS / SEQUENTIAL LOGIC</p>
+<h1>Digital Voting System Using Sequential Logic Circuits</h1>
+<p class="project-hero-description">A hardware voting system using counters, seven-segment decoders, debounced switches and comparator logic to count and compare votes in real time.</p>
+<div class="project-meta"><span>74LS90</span><span>74LS47</span><span>74LS83</span><span>74HC85</span><span>Seven-Segment</span></div></section>
+<div class="project-detail-grid">
+<div class="detail-card"><h3>COURSE</h3><p>EEE 3104 — Digital Electronics-1 Lab</p></div>
+<div class="detail-card"><h3>SYSTEM</h3><p>Sequential Logic Voting</p></div>
+<div class="detail-card"><h3>DISPLAY</h3><p>Seven-Segment Tally</p></div>
+<div class="detail-card"><h3>COMPARISON</h3><p>74HC85 Logic</p></div>
+</div>
+
+<section class="project-section"><p class="project-section-number">01 / OVERVIEW</p><h2>Project Overview</h2><p>A sequential-logic voting system that registers, counts, displays and compares candidate votes in real time. Debounced switches feed counters, decoders drive seven-segment displays and comparator logic identifies the highest count.</p></section>
+
+<section class="project-section"><p class="project-section-number">02 / PROJECT MEDIA</p><h2>Hardware, Circuit & Report</h2>
+<div class="project-gallery">
+<figure><img src="../assets/projects/digital-voting/voting-hardware.jpg" alt="Digital voting breadboard hardware" loading="lazy"><figcaption>Breadboard Hardware</figcaption></figure>
+<figure><img src="../assets/projects/digital-voting/circuit-diagram.png" alt="Digital voting circuit diagram" loading="lazy"><figcaption>Circuit Design</figcaption></figure>
+</div>
+<div class="project-file-buttons"><a class="project-file-button" href="../assets/projects/digital-voting/digital-voting-report.pdf" target="_blank" rel="noopener noreferrer">OPEN FULL REPORT ↗</a><button class="project-report-preview" type="button" data-report="../assets/projects/digital-voting/digital-voting-report.pdf">PREVIEW PDF ↗</button></div>
+</section>
+
+<section class="project-section"><p class="project-section-number">03 / OBJECTIVES</p><h2>Project Objectives</h2><div class="result-card"><ul>
+<li>Design a digital voting system using logic circuits.</li>
+<li>Implement counting for each candidate.</li>
+<li>Display vote counts on seven-segment displays.</li>
+<li>Use debounced switches for accurate registration.</li>
+</ul></div></section>
+
+<section class="project-section"><p class="project-section-number">04 / COMPONENTS</p><h2>Main Components</h2><div class="component-grid">
+<div class="component"><strong>74LS90</strong><span>Decade counter for candidate votes.</span></div>
+<div class="component"><strong>74LS47</strong><span>BCD-to-seven-segment decoder.</span></div>
+<div class="component"><strong>74LS83</strong><span>4-bit binary adder included in the logic design.</span></div>
+<div class="component"><strong>74HC85</strong><span>4-bit comparator for vote comparison.</span></div>
+<div class="component"><strong>Seven-Segment Displays</strong><span>Real-time vote tally display.</span></div>
+<div class="component"><strong>Push Buttons</strong><span>Vote input with debouncing.</span></div>
+<div class="component"><strong>LEDs</strong><span>Status/highest-vote indication.</span></div>
+<div class="component"><strong>5 V Supply</strong><span>Powers the logic circuit.</span></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">05 / WORKING PRINCIPLE</p><h2>Voting Logic</h2><div class="workflow">
+<div class="workflow-step"><span class="workflow-number">01</span><p>Voter presses the candidate button.</p></div>
+<div class="workflow-step"><span class="workflow-number">02</span><p>Debounced input creates one clock pulse.</p></div>
+<div class="workflow-step"><span class="workflow-number">03</span><p>74LS90 increments the candidate count.</p></div>
+<div class="workflow-step"><span class="workflow-number">04</span><p>Counter outputs the count in BCD.</p></div>
+<div class="workflow-step"><span class="workflow-number">05</span><p>74LS47 converts BCD to seven-segment signals.</p></div>
+<div class="workflow-step"><span class="workflow-number">06</span><p>Display shows the updated tally.</p></div>
+<div class="workflow-step"><span class="workflow-number">07</span><p>74HC85 compares candidate counts.</p></div>
+<div class="workflow-step"><span class="workflow-number">08</span><p>Reset clears all counters.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">06 / OBSERVATIONS</p><h2>Testing & Observations</h2><div class="result-card"><ul>
+<li>Votes were recorded accurately.</li>
+<li>Seven-segment displays showed correct values.</li>
+<li>Debouncing prevented false multiple counts.</li>
+<li>Reset cleared all counters.</li>
+<li>Comparator identified the highest vote count correctly.</li>
+</ul></div></section>
+
+<section class="project-section"><p class="project-section-number">07 / LIMITATIONS</p><h2>Limitations</h2><div class="challenge-card"><ul><li>No voter authentication.</li><li>Limited scalability for many candidates.</li><li>No non-volatile vote retention.</li><li>Best suited to small-scale demonstration.</li></ul></div></section>
+
+<section class="project-section"><p class="project-section-number">08 / IMPROVEMENTS</p><h2>Future Improvements</h2><div class="result-card"><ul><li>Use a microcontroller or FPGA for scalability.</li><li>Add voter authentication.</li><li>Add EEPROM/non-volatile storage.</li><li>Extend toward secure remote voting.</li></ul></div></section>
+<div class="project-end"><a href="../index.html#projects">← BACK TO ALL PROJECTS</a></div>
+</div></main>
+<footer class="project-site-footer"><div class="project-footer-inner"><a class="project-footer-logo" href="../index.html">Z<span>/</span></a><span>© 2026 MD. ZAWADUL ISLAM</span><a href="../index.html#projects">PROJECT ARCHIVE ↗</a></div></footer>
+<dialog class="project-lightbox" id="projectLightbox"><div class="project-lightbox-toolbar"><span id="projectLightboxTitle">PROJECT IMAGE</span><button id="projectLightboxClose" type="button">CLOSE ×</button></div><div class="project-lightbox-content"><button id="projectImagePrevious" type="button" aria-label="Previous image">←</button><img id="projectLightboxImage" alt="Expanded image"><button id="projectImageNext" type="button" aria-label="Next image">→</button></div><p id="projectImageCount"></p></dialog>
+<dialog class="project-report-dialog" id="projectReportDialog"><div class="project-lightbox-toolbar"><span>PROJECT REPORT / PDF PREVIEW</span><button id="projectReportClose" type="button">CLOSE ×</button></div><iframe id="projectReportFrame" title="Project report"></iframe><div class="project-report-actions"><a id="projectReportNewTab" href="#" target="_blank" rel="noopener noreferrer">OPEN PDF IN NEW TAB ↗</a></div></dialog>
+</body></html>

@@ -1,1 +1,66 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AR Frequency Estimation of Voice Signal | Md. Zawadul Islam</title><link rel="icon" type="image/png" href="../assets/images/favicon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="project-page.css"></head><body><header class="header"><nav class="navbar container"><a href="../index.html" class="logo">ZAWADUL <span>/ PORTFOLIO</span></a><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../index.html#profile">Profile</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#capabilities">Capabilities</a></li><li><a href="../index.html#contact">Contact</a></li></ul><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button></nav></header><main class="project-page"><div class="container"><a href="../index.html#projects" class="back-link">← Back to Projects</a><section class="project-hero"><p class="project-hero-label">DIGITAL SIGNAL PROCESSING / MATLAB</p><h1>AR Frequency Estimation of Voice Signal</h1><p class="project-hero-description">A MATLAB-based digital signal processing project applying autoregressive modeling techniques to a recorded voice signal and estimating its dominant frequency components.</p><div class="project-meta"><span>MATLAB</span><span>DSP</span><span>Burg</span><span>Yule-Walker</span><span>Levinson-Durbin</span></div></section><div class="project-detail-grid"><div class='detail-card'><h3>AREA</h3><p>Digital Signal Processing</p></div><div class='detail-card'><h3>PLATFORM</h3><p>MATLAB</p></div><div class='detail-card'><h3>INPUT</h3><p>Recorded Voice Signal</p></div><div class='detail-card'><h3>OUTPUT</h3><p>Seven Dominant Frequencies</p></div></div><section class='project-section'><p class='project-section-number'>01 / OVERVIEW</p><h2>Project Overview</h2><p>A MATLAB DSP project that models a recorded voice signal using autoregressive techniques and estimates dominant frequency components. Burg, Yule-Walker and Levinson-Durbin approaches were implemented and compared.</p></section><section class='project-section'><p class='project-section-number'>02 / PROJECT MEDIA</p><h2>MATLAB Results & Report</h2><div class='project-gallery three'><figure><img src='../assets/projects/ar-frequency/pic1.png' alt='MATLAB analysis result'><figcaption>Signal Analysis</figcaption></figure><figure><img src='../assets/projects/ar-frequency/pic2.png' alt='AR frequency estimation result'><figcaption>AR Frequency Estimation</figcaption></figure><figure><img src='../assets/projects/ar-frequency/pic3.png' alt='Frequency analysis result'><figcaption>Frequency Analysis</figcaption></figure></div><div class='project-file-buttons'><a class='project-file-button' href='../assets/projects/ar-frequency/ar-frequency-report.pdf' target='_blank' rel='noopener noreferrer'>View Project Report</a></div></section><section class='project-section'><p class='project-section-number'>03 / METHODS</p><h2>AR Estimation Methods</h2><div class='stage-grid three'><div class='stage-card'><span class='stage-number'>01</span><h3>Burg Method</h3><p>Estimates AR coefficients using forward and backward prediction errors.</p></div><div class='stage-card'><span class='stage-number'>02</span><h3>Yule-Walker</h3><p>Estimates AR parameters from signal autocorrelation.</p></div><div class='stage-card'><span class='stage-number'>03</span><h3>Levinson-Durbin</h3><p>Efficient recursion used in AR coefficient analysis.</p></div></div></section><section class='project-section'><p class='project-section-number'>04 / PROCESS</p><h2>Signal Processing Workflow</h2><div class='workflow'><div class='workflow-step'><span class='workflow-number'>01</span><p>Import the recorded voice signal into MATLAB.</p></div><div class='workflow-step'><span class='workflow-number'>02</span><p>Prepare the signal for AR modeling.</p></div><div class='workflow-step'><span class='workflow-number'>03</span><p>Estimate coefficients using Burg.</p></div><div class='workflow-step'><span class='workflow-number'>04</span><p>Estimate coefficients using Yule-Walker.</p></div><div class='workflow-step'><span class='workflow-number'>05</span><p>Apply Levinson-Durbin recursion.</p></div><div class='workflow-step'><span class='workflow-number'>06</span><p>Determine dominant spectral peaks.</p></div><div class='workflow-step'><span class='workflow-number'>07</span><p>Extract the first seven dominant frequency estimates.</p></div><div class='workflow-step'><span class='workflow-number'>08</span><p>Compare estimation behavior and model performance.</p></div></div></section><section class='project-section'><p class='project-section-number'>05 / OUTCOMES</p><h2>Project Outcomes</h2><div class='result-card'><ul><li>Implemented three AR approaches in MATLAB.</li><li>Modeled a human voice signal with AR coefficients.</li><li>Estimated the first seven dominant frequencies.</li><li>Compared method behavior and model performance.</li><li>Strengthened understanding of parametric spectral analysis.</li></ul></div></section><div class="project-end"><a href="../index.html#projects">← Back to All Projects</a></div></div></main><footer class="footer"><div class="container footer-layout"><p>© 2026 Md. Zawadul Islam</p><p>Electrical & Electronic Engineering</p></div></footer><script src="../script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR Frequency Estimation | Zawadul</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="project-style.css">
+<script src="project-script.js" defer></script></head><body>
+<header class="project-site-header"><div class="project-nav-inner">
+<a class="project-brand" href="../index.html"><span class="project-brand-mark">Z<span>/</span></span><span class="project-brand-name">ZAWADUL<small>ENGINEERING INDEX</small></span></a>
+<nav class="project-navigation" id="projectNavigation" aria-label="Navigation"><a href="../index.html">Home</a><a href="../index.html#profile">Profile</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#lab">Lab</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+<a class="project-nav-back" href="../index.html#projects">ALL PROJECTS ↗</a><button class="project-menu-toggle" id="projectMenuToggle" type="button" aria-label="Open navigation" aria-controls="projectNavigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main class="project-page"><div class="container">
+<a class="back-link" href="../index.html#projects">← BACK TO PROJECT ARCHIVE</a>
+<section class="project-hero"><p class="project-hero-label">P—07 / DIGITAL SIGNAL PROCESSING / MATLAB</p>
+<h1>AR Frequency Estimation of Voice Signal</h1>
+<p class="project-hero-description">A MATLAB-based digital signal processing project applying autoregressive modeling techniques to a recorded voice signal and estimating its dominant frequency components.</p>
+<div class="project-meta"><span>MATLAB</span><span>DSP</span><span>Burg</span><span>Yule-Walker</span><span>Levinson-Durbin</span></div></section>
+<div class="project-detail-grid">
+<div class="detail-card"><h3>AREA</h3><p>Digital Signal Processing</p></div>
+<div class="detail-card"><h3>PLATFORM</h3><p>MATLAB</p></div>
+<div class="detail-card"><h3>INPUT</h3><p>Recorded Voice Signal</p></div>
+<div class="detail-card"><h3>OUTPUT</h3><p>Seven Dominant Frequencies</p></div>
+</div>
+
+<section class="project-section"><p class="project-section-number">01 / OVERVIEW</p><h2>Project Overview</h2><p>A MATLAB DSP project that models a recorded voice signal using autoregressive techniques and estimates dominant frequency components. Burg, Yule-Walker and Levinson-Durbin approaches were implemented and compared.</p></section>
+
+<section class="project-section"><p class="project-section-number">02 / PROJECT MEDIA</p><h2>MATLAB Results & Report</h2>
+<div class="project-gallery three">
+<figure><img src="../assets/projects/ar-frequency/pic1.png" alt="MATLAB signal analysis result" loading="lazy"><figcaption>Signal Analysis</figcaption></figure>
+<figure><img src="../assets/projects/ar-frequency/pic2.png" alt="AR frequency estimation result" loading="lazy"><figcaption>AR Frequency Estimation</figcaption></figure>
+<figure><img src="../assets/projects/ar-frequency/pic3.png" alt="Frequency analysis result" loading="lazy"><figcaption>Frequency Analysis</figcaption></figure>
+</div>
+<div class="project-file-buttons"><a class="project-file-button" href="../assets/projects/ar-frequency/ar-frequency-report.pdf" target="_blank" rel="noopener noreferrer">OPEN FULL REPORT ↗</a><button class="project-report-preview" type="button" data-report="../assets/projects/ar-frequency/ar-frequency-report.pdf">PREVIEW PDF ↗</button></div>
+</section>
+
+<section class="project-section"><p class="project-section-number">03 / METHODS</p><h2>AR Estimation Methods</h2><div class="stage-grid three">
+<div class="stage-card"><span class="stage-number">01</span><h3>Burg Method</h3><p>Estimates AR coefficients using forward and backward prediction errors.</p></div>
+<div class="stage-card"><span class="stage-number">02</span><h3>Yule-Walker</h3><p>Estimates AR parameters from signal autocorrelation.</p></div>
+<div class="stage-card"><span class="stage-number">03</span><h3>Levinson-Durbin</h3><p>Efficient recursion used in AR coefficient analysis.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">04 / PROCESS</p><h2>Signal Processing Workflow</h2><div class="workflow">
+<div class="workflow-step"><span class="workflow-number">01</span><p>Import the recorded voice signal into MATLAB.</p></div>
+<div class="workflow-step"><span class="workflow-number">02</span><p>Prepare the signal for AR modeling.</p></div>
+<div class="workflow-step"><span class="workflow-number">03</span><p>Estimate coefficients using Burg.</p></div>
+<div class="workflow-step"><span class="workflow-number">04</span><p>Estimate coefficients using Yule-Walker.</p></div>
+<div class="workflow-step"><span class="workflow-number">05</span><p>Apply Levinson-Durbin recursion.</p></div>
+<div class="workflow-step"><span class="workflow-number">06</span><p>Determine dominant spectral peaks.</p></div>
+<div class="workflow-step"><span class="workflow-number">07</span><p>Extract the first seven dominant frequency estimates.</p></div>
+<div class="workflow-step"><span class="workflow-number">08</span><p>Compare estimation behavior and model performance.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">05 / OUTCOMES</p><h2>Project Outcomes</h2><div class="result-card"><ul>
+<li>Implemented three AR approaches in MATLAB.</li>
+<li>Modeled a human voice signal with AR coefficients.</li>
+<li>Estimated the first seven dominant frequencies.</li>
+<li>Compared method behavior and model performance.</li>
+<li>Strengthened understanding of parametric spectral analysis.</li>
+</ul></div></section>
+<div class="project-end"><a href="../index.html#projects">← BACK TO ALL PROJECTS</a></div>
+</div></main>
+<footer class="project-site-footer"><div class="project-footer-inner"><a class="project-footer-logo" href="../index.html">Z<span>/</span></a><span>© 2026 MD. ZAWADUL ISLAM</span><a href="../index.html#projects">PROJECT ARCHIVE ↗</a></div></footer>
+<dialog class="project-lightbox" id="projectLightbox"><div class="project-lightbox-toolbar"><span id="projectLightboxTitle">PROJECT IMAGE</span><button id="projectLightboxClose" type="button">CLOSE ×</button></div><div class="project-lightbox-content"><button id="projectImagePrevious" type="button" aria-label="Previous image">←</button><img id="projectLightboxImage" alt="Expanded image"><button id="projectImageNext" type="button" aria-label="Next image">→</button></div><p id="projectImageCount"></p></dialog>
+<dialog class="project-report-dialog" id="projectReportDialog"><div class="project-lightbox-toolbar"><span>PROJECT REPORT / PDF PREVIEW</span><button id="projectReportClose" type="button">CLOSE ×</button></div><iframe id="projectReportFrame" title="Project report"></iframe><div class="project-report-actions"><a id="projectReportNewTab" href="#" target="_blank" rel="noopener noreferrer">OPEN PDF IN NEW TAB ↗</a></div></dialog>
+</body></html>

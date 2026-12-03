@@ -1,1 +1,86 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Design &amp; Implementation of an AM Receiver | Md. Zawadul Islam</title><link rel="icon" type="image/png" href="../assets/images/favicon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="project-page.css"></head><body><header class="header"><nav class="navbar container"><a href="../index.html" class="logo">ZAWADUL <span>/ PORTFOLIO</span></a><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="../index.html#profile">Profile</a></li><li><a href="../index.html#education">Education</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#capabilities">Capabilities</a></li><li><a href="../index.html#contact">Contact</a></li></ul><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button></nav></header><main class="project-page"><div class="container"><a href="../index.html#projects" class="back-link">← Back to Projects</a><section class="project-hero"><p class="project-hero-label">COMMUNICATION ENGINEERING / ANALOG ELECTRONICS</p><h1>Design & Implementation of an AM Receiver</h1><p class="project-hero-description">A practical analog communication project using LC tuning, diode detection, C828 transistor amplification and LM386 audio output.</p><div class="project-meta"><span>AM Communication</span><span>LC Resonance</span><span>530–1600 kHz</span><span>C828</span><span>LM386</span></div></section><div class="project-detail-grid"><div class='detail-card'><h3>AREA</h3><p>Communication Engineering</p></div><div class='detail-card'><h3>TYPE</h3><p>Analog AM Receiver</p></div><div class='detail-card'><h3>AM BAND</h3><p>Approx. 530–1600 kHz</p></div><div class='detail-card'><h3>POWER</h3><p>9 V Battery</p></div></div><section class='project-section'><p class='project-section-number'>01 / OVERVIEW</p><h2>Project Overview</h2><p>A practical analog AM receiver implementing RF selection, envelope detection, transistor amplification and LM386 audio output. The report describes operation across the standard AM broadcast band, approximately 530–1600 kHz.</p></section><section class='project-section'><p class='project-section-number'>02 / PROJECT MEDIA</p><h2>Hardware, Circuit & Report</h2><div class='project-gallery '><figure><img src='../assets/projects/am-receiver/am-receiver-hardware.jpg' alt='AM receiver breadboard hardware'><figcaption>Hardware Prototype</figcaption></figure><figure><img src='../assets/projects/am-receiver/am-receiver-circuit.jpg' alt='AM receiver circuit schematic'><figcaption>Circuit Schematic</figcaption></figure></div><div class='project-file-buttons'><a class='project-file-button' href='../assets/projects/am-receiver/am-receiver-report.pdf' target='_blank' rel='noopener noreferrer'>View Project Report</a></div></section><section class='project-section'><p class='project-section-number'>03 / COMPONENTS</p><h2>Main Components</h2><div class='component-grid'><div class='component'><strong>Wire Antenna</strong><span>Receives AM signals.</span></div><div class='component'><strong>400 pF Variable Capacitor</strong><span>Tunes the LC resonant network.</span></div><div class='component'><strong>Inductor</strong><span>Forms the LC tuning circuit.</span></div><div class='component'><strong>Diode</strong><span>Envelope detector.</span></div><div class='component'><strong>C828 Transistor</strong><span>Amplifies weak detected audio.</span></div><div class='component'><strong>LM386</strong><span>Audio power amplifier.</span></div><div class='component'><strong>1 W Speaker</strong><span>Audio output.</span></div><div class='component'><strong>9 V Battery</strong><span>Power source.</span></div></div></section><section class='project-section'><p class='project-section-number'>04 / TUNING</p><h2>AM Band & Resonance</h2><p>Frequency selection is achieved using an LC resonant network. The report targets a frequency near 1.2 MHz and calculates an inductance of about 44 µH with a variable capacitance around 400 pF.</p><div class='formula-box'><div class='formula'>f = 1 / (2π√LC)</div><p>The practical coil was implemented using approximately 60 turns on a ferrite core.</p></div></section><section class='project-section'><p class='project-section-number'>05 / ARCHITECTURE</p><h2>Receiver Signal Chain</h2><div class='stage-grid'><div class='stage-card'><span class='stage-number'>01</span><h3>Antenna &amp; RF Input</h3><p>Captures incoming AM signals.</p></div><div class='stage-card'><span class='stage-number'>02</span><h3>LC Tuning Network</h3><p>Selects the desired RF component.</p></div><div class='stage-card'><span class='stage-number'>03</span><h3>Diode Detector</h3><p>Recovers the audio envelope.</p></div><div class='stage-card'><span class='stage-number'>04</span><h3>C828 Amplifier</h3><p>Amplifies the weak detected audio.</p></div><div class='stage-card'><span class='stage-number'>05</span><h3>LM386 Stage</h3><p>Provides audio power gain.</p></div><div class='stage-card'><span class='stage-number'>06</span><h3>Speaker</h3><p>Produces audible output.</p></div></div></section><section class='project-section'><p class='project-section-number'>06 / NOISE MITIGATION</p><h2>Noise & Stability</h2><div class='stage-grid'><div class='stage-card'><span class='stage-number'>01</span><h3>Gain / Bypass Capacitors</h3><p>Help control LM386 gain and reduce unwanted noise.</p></div><div class='stage-card'><span class='stage-number'>02</span><h3>RC Output Network</h3><p>Improves high-frequency stability.</p></div><div class='stage-card'><span class='stage-number'>03</span><h3>Coupling Capacitors</h3><p>Pass AC audio while blocking DC.</p></div><div class='stage-card'><span class='stage-number'>04</span><h3>Physical Layout</h3><p>Shorter, cleaner wiring can reduce interference.</p></div></div></section><section class='project-section'><p class='project-section-number'>07 / RESULTS</p><h2>Testing & Results</h2><div class='result-card'><ul><li>Complete receiver signal chain implemented on breadboard.</li><li>LC network demonstrated tuning behavior.</li><li>Detector and amplifier produced audible speaker output from received RF signals.</li><li>Project provided practical experience with tuning sensitivity and analog troubleshooting.</li></ul></div></section><section class='project-section'><p class='project-section-number'>08 / CHALLENGES</p><h2>Practical Challenges</h2><div class='challenge-card'><ul><li>Exact tuning near the target frequency was difficult because small L/C changes shifted resonance.</li><li>Component tolerances reduced tuning accuracy.</li><li>Environmental interference affected audio clarity.</li><li>Breadboard wiring added parasitic effects.</li><li>The receiver produced RF/audio output but did not achieve a perfectly stable lock at the target frequency.</li></ul></div></section><section class='project-section'><p class='project-section-number'>09 / IMPROVEMENTS</p><h2>Potential Improvements</h2><div class='result-card'><ul><li>Use lower-tolerance components.</li><li>Move to a PCB with shorter signal paths.</li><li>Use an optimized AM antenna.</li><li>Add stronger RF/audio filtering.</li></ul></div></section><div class="project-end"><a href="../index.html#projects">← Back to All Projects</a></div></div></main><footer class="footer"><div class="container footer-layout"><p>© 2026 Md. Zawadul Islam</p><p>Electrical & Electronic Engineering</p></div></footer><script src="../script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AM Receiver | Zawadul</title>
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="project-style.css">
+<script src="project-script.js" defer></script></head><body>
+<header class="project-site-header"><div class="project-nav-inner">
+<a class="project-brand" href="../index.html"><span class="project-brand-mark">Z<span>/</span></span><span class="project-brand-name">ZAWADUL<small>ENGINEERING INDEX</small></span></a>
+<nav class="project-navigation" id="projectNavigation" aria-label="Navigation"><a href="../index.html">Home</a><a href="../index.html#profile">Profile</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#lab">Lab</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a></nav>
+<a class="project-nav-back" href="../index.html#projects">ALL PROJECTS ↗</a><button class="project-menu-toggle" id="projectMenuToggle" type="button" aria-label="Open navigation" aria-controls="projectNavigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main class="project-page"><div class="container">
+<a class="back-link" href="../index.html#projects">← BACK TO PROJECT ARCHIVE</a>
+<section class="project-hero"><p class="project-hero-label">P—05 / COMMUNICATION ENGINEERING / ANALOG ELECTRONICS</p>
+<h1>Design & Implementation of an AM Receiver</h1>
+<p class="project-hero-description">A practical analog communication project using LC tuning, diode detection, C828 transistor amplification and LM386 audio output.</p>
+<div class="project-meta"><span>AM Communication</span><span>LC Resonance</span><span>530–1600 kHz</span><span>C828</span><span>LM386</span></div></section>
+<div class="project-detail-grid">
+<div class="detail-card"><h3>AREA</h3><p>Communication Engineering</p></div>
+<div class="detail-card"><h3>TYPE</h3><p>Analog AM Receiver</p></div>
+<div class="detail-card"><h3>AM BAND</h3><p>Approx. 530–1600 kHz</p></div>
+<div class="detail-card"><h3>POWER</h3><p>9 V Battery</p></div>
+</div>
+
+<section class="project-section"><p class="project-section-number">01 / OVERVIEW</p><h2>Project Overview</h2><p>A practical analog AM receiver implementing RF selection, envelope detection, transistor amplification and LM386 audio output. The report describes operation across the standard AM broadcast band, approximately 530–1600 kHz.</p></section>
+
+<section class="project-section"><p class="project-section-number">02 / PROJECT MEDIA</p><h2>Hardware, Circuit & Report</h2>
+<div class="project-gallery">
+<figure><img src="../assets/projects/am-receiver/am-receiver-hardware.jpg" alt="AM receiver breadboard hardware" loading="lazy"><figcaption>Hardware Prototype</figcaption></figure>
+<figure><img src="../assets/projects/am-receiver/am-receiver-circuit.jpg" alt="AM receiver circuit schematic" loading="lazy"><figcaption>Circuit Schematic</figcaption></figure>
+</div>
+<div class="project-file-buttons"><a class="project-file-button" href="../assets/projects/am-receiver/am-receiver-report.pdf" target="_blank" rel="noopener noreferrer">OPEN FULL REPORT ↗</a><button class="project-report-preview" type="button" data-report="../assets/projects/am-receiver/am-receiver-report.pdf">PREVIEW PDF ↗</button></div>
+</section>
+
+<section class="project-section"><p class="project-section-number">03 / COMPONENTS</p><h2>Main Components</h2><div class="component-grid">
+<div class="component"><strong>Wire Antenna</strong><span>Receives AM signals.</span></div>
+<div class="component"><strong>400 pF Variable Capacitor</strong><span>Tunes the LC resonant network.</span></div>
+<div class="component"><strong>Inductor</strong><span>Forms the LC tuning circuit.</span></div>
+<div class="component"><strong>Diode</strong><span>Envelope detector.</span></div>
+<div class="component"><strong>C828 Transistor</strong><span>Amplifies weak detected audio.</span></div>
+<div class="component"><strong>LM386</strong><span>Audio power amplifier.</span></div>
+<div class="component"><strong>1 W Speaker</strong><span>Audio output.</span></div>
+<div class="component"><strong>9 V Battery</strong><span>Power source.</span></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">04 / TUNING</p><h2>AM Band & Resonance</h2><p>Frequency selection is achieved using an LC resonant network. The report targets a frequency near 1.2 MHz and calculates an inductance of about 44 µH with a variable capacitance around 400 pF.</p><div class="formula-box"><div class="formula">f = 1 / (2π√LC)</div><p>The practical coil was implemented using approximately 60 turns on a ferrite core.</p></div></section>
+
+<section class="project-section"><p class="project-section-number">05 / ARCHITECTURE</p><h2>Receiver Signal Chain</h2><div class="stage-grid">
+<div class="stage-card"><span class="stage-number">01</span><h3>Antenna & RF Input</h3><p>Captures incoming AM signals.</p></div>
+<div class="stage-card"><span class="stage-number">02</span><h3>LC Tuning Network</h3><p>Selects the desired RF component.</p></div>
+<div class="stage-card"><span class="stage-number">03</span><h3>Diode Detector</h3><p>Recovers the audio envelope.</p></div>
+<div class="stage-card"><span class="stage-number">04</span><h3>C828 Amplifier</h3><p>Amplifies the weak detected audio.</p></div>
+<div class="stage-card"><span class="stage-number">05</span><h3>LM386 Stage</h3><p>Provides audio power gain.</p></div>
+<div class="stage-card"><span class="stage-number">06</span><h3>Speaker</h3><p>Produces audible output.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">06 / NOISE MITIGATION</p><h2>Noise & Stability</h2><div class="stage-grid">
+<div class="stage-card"><span class="stage-number">01</span><h3>Gain / Bypass Capacitors</h3><p>Help control LM386 gain and reduce unwanted noise.</p></div>
+<div class="stage-card"><span class="stage-number">02</span><h3>RC Output Network</h3><p>Improves high-frequency stability.</p></div>
+<div class="stage-card"><span class="stage-number">03</span><h3>Coupling Capacitors</h3><p>Pass AC audio while blocking DC.</p></div>
+<div class="stage-card"><span class="stage-number">04</span><h3>Physical Layout</h3><p>Shorter, cleaner wiring can reduce interference.</p></div>
+</div></section>
+
+<section class="project-section"><p class="project-section-number">07 / RESULTS</p><h2>Testing & Results</h2><div class="result-card"><ul>
+<li>Complete receiver signal chain implemented on breadboard.</li>
+<li>LC network demonstrated tuning behavior.</li>
+<li>Detector and amplifier produced audible speaker output from received RF signals.</li>
+<li>Project provided practical experience with tuning sensitivity and analog troubleshooting.</li>
+</ul></div></section>
+
+<section class="project-section"><p class="project-section-number">08 / CHALLENGES</p><h2>Practical Challenges</h2><div class="challenge-card"><ul>
+<li>Exact tuning near the target frequency was difficult because small L/C changes shifted resonance.</li>
+<li>Component tolerances reduced tuning accuracy.</li>
+<li>Environmental interference affected audio clarity.</li>
+<li>Breadboard wiring added parasitic effects.</li>
+<li>The receiver produced RF/audio output but did not achieve a perfectly stable lock at the target frequency.</li>
+</ul></div></section>
+
+<section class="project-section"><p class="project-section-number">09 / IMPROVEMENTS</p><h2>Potential Improvements</h2><div class="result-card"><ul><li>Use lower-tolerance components.</li><li>Move to a PCB with shorter signal paths.</li><li>Use an optimized AM antenna.</li><li>Add stronger RF/audio filtering.</li></ul></div></section>
+<div class="project-end"><a href="../index.html#projects">← BACK TO ALL PROJECTS</a></div>
+</div></main>
+<footer class="project-site-footer"><div class="project-footer-inner"><a class="project-footer-logo" href="../index.html">Z<span>/</span></a><span>© 2026 MD. ZAWADUL ISLAM</span><a href="../index.html#projects">PROJECT ARCHIVE ↗</a></div></footer>
+<dialog class="project-lightbox" id="projectLightbox"><div class="project-lightbox-toolbar"><span id="projectLightboxTitle">PROJECT IMAGE</span><button id="projectLightboxClose" type="button">CLOSE ×</button></div><div class="project-lightbox-content"><button id="projectImagePrevious" type="button" aria-label="Previous image">←</button><img id="projectLightboxImage" alt="Expanded image"><button id="projectImageNext" type="button" aria-label="Next image">→</button></div><p id="projectImageCount"></p></dialog>
+<dialog class="project-report-dialog" id="projectReportDialog"><div class="project-lightbox-toolbar"><span>PROJECT REPORT / PDF PREVIEW</span><button id="projectReportClose" type="button">CLOSE ×</button></div><iframe id="projectReportFrame" title="Project report"></iframe><div class="project-report-actions"><a id="projectReportNewTab" href="#" target="_blank" rel="noopener noreferrer">OPEN PDF IN NEW TAB ↗</a></div></dialog>
+</body></html>

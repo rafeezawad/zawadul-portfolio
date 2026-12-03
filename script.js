@@ -1,73 +1,63 @@
 
 /* ==========================================
-   ZAWADUL — EDITORIAL ENGINEERING V2
-   COMPLETE JAVASCRIPT
+   ZAWADUL — EDITORIAL ENGINEERING
+   COMPLETE INTERACTIVE SCRIPT
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) =>
-    Array.from(document.querySelectorAll(selector));
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(
+    document.querySelectorAll(selector)
+  );
 
-  const reduceMotion = window.matchMedia(
+  const setText = (selector, value) => {
+    const element = $(selector);
+    if (element) element.textContent = value;
+  };
+
+  const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  const scrollBehavior = reduceMotion ? "auto" : "smooth";
+  const scrollBehavior = reducedMotion ? "auto" : "smooth";
 
-  /* ========================================
-     01. HEADER AND NAVIGATION
-  ======================================== */
+  /* HEADER */
 
   const header = $("#siteHeader");
+  const backTop = $("#backTop");
   const menuToggle = $("#menuToggle");
   const siteNav = $("#siteNav");
-  const backTop = $("#backTop");
 
-  function updateScrollUI() {
+  function updateScroll() {
     header?.classList.toggle("scrolled", window.scrollY > 30);
     backTop?.classList.toggle("visible", window.scrollY > 650);
   }
 
-  window.addEventListener("scroll", updateScrollUI, {
+  window.addEventListener("scroll", updateScroll, {
     passive: true
   });
-
-  updateScrollUI();
+  updateScroll();
 
   backTop?.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: scrollBehavior
-    });
+    window.scrollTo({ top: 0, behavior: scrollBehavior });
   });
 
   function closeMenu() {
-    if (!menuToggle || !siteNav) return;
-
-    siteNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
+    siteNav?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Open menu");
     document.body.classList.remove("menu-open");
   }
 
   menuToggle?.addEventListener("click", () => {
     if (!siteNav) return;
-
     const open = siteNav.classList.toggle("open");
-
+    menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute(
-      "aria-expanded",
-      String(open)
+      "aria-label", open ? "Close menu" : "Open menu"
     );
-
-    menuToggle.setAttribute(
-      "aria-label",
-      open ? "Close menu" : "Open menu"
-    );
-
     document.body.classList.toggle("menu-open", open);
   });
 
@@ -79,144 +69,114 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape") closeMenu();
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 850) closeMenu();
-  });
-
   document.addEventListener("click", event => {
     if (
       siteNav?.classList.contains("open") &&
       !siteNav.contains(event.target) &&
       !menuToggle?.contains(event.target)
-    ) {
-      closeMenu();
-    }
+    ) closeMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 850) closeMenu();
   });
 
   /* ACTIVE NAVIGATION */
 
   const navLinks = $$('.site-nav a[href^="#"]');
+  const sections = navLinks.map(link =>
+    document.getElementById(link.hash.slice(1))
+  ).filter(Boolean);
 
-  const sections = navLinks
-    .map(link => {
-      return document.getElementById(
-        link.getAttribute("href").slice(1)
-      );
-    })
-    .filter(Boolean);
-
-  function updateActiveNavigation() {
-    let current = null;
+  function updateActiveNav() {
+    let active = null;
     const position = window.scrollY + 150;
 
     sections.forEach(section => {
-      if (section.offsetTop <= position) {
-        current = section;
-      }
+      if (section.offsetTop <= position) active = section.id;
     });
 
     navLinks.forEach(link => {
-      const active = current &&
-        link.getAttribute("href") === "#" + current.id;
-
-      link.classList.toggle("active", Boolean(active));
-
-      if (active) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+      const selected = link.hash === "#" + active;
+      link.classList.toggle("active", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 
-  window.addEventListener("scroll", updateActiveNavigation, {
+  window.addEventListener("scroll", updateActiveNav, {
     passive: true
   });
+  updateActiveNav();
 
-  updateActiveNavigation();
+  /* PROJECT EXPLORER */
 
-  /* ========================================
-     02. PROJECT EXPLORER
-  ======================================== */
-
-  const projectCards = $$("#projectGrid .project-card");
-  const projectSearch = $("#projectSearch");
+  const cards = $$("#projectGrid .project-card");
+  const searchInput = $("#projectSearch");
   const filterButtons = $$("#projectFilters .filter-btn");
-  const projectStatus = $("#projectStatus");
-  const emptyProjects = $("#emptyProjects");
-  const projectExpand = $("#projectExpand");
   const toggleProjects = $("#toggleProjects");
-  const toggleProjectsText = $("#toggleProjectsText");
 
   let activeFilter = "all";
   let expanded = false;
 
   function updateProjects() {
-    const query = (projectSearch?.value || "")
-      .trim()
-      .toLowerCase();
+    const query = (searchInput?.value || "")
+      .trim().toLowerCase();
 
-    const filtering =
-      query.length > 0 || activeFilter !== "all";
-
+    const filtering = query !== "" || activeFilter !== "all";
     let matches = 0;
     let visible = 0;
 
-    projectCards.forEach((card, index) => {
-      const category = card.dataset.category || "";
-      const searchable = (
-        card.dataset.search + " " + card.textContent
-      ).toLowerCase();
-
+    cards.forEach((card, index) => {
       const categoryMatch =
         activeFilter === "all" ||
-        category === activeFilter;
+        card.dataset.category === activeFilter;
 
-      const textMatch = searchable.includes(query);
-      const match = categoryMatch && textMatch;
+      const searchable = (
+        (card.dataset.search || "") + " " + card.textContent
+      ).toLowerCase();
 
+      const match = categoryMatch && searchable.includes(query);
       if (match) matches++;
 
-      const shouldShow =
-        match && (filtering || expanded || index < 4);
+      const show = match && (
+        filtering || expanded || index < 4
+      );
 
-      card.hidden = !shouldShow;
-
-      if (shouldShow) visible++;
+      card.hidden = !show;
+      if (show) visible++;
     });
 
-    if (projectStatus) {
-      projectStatus.textContent = filtering
-        ? `Showing ${visible} of ${matches} matching projects`
+    setText(
+      "#projectStatus",
+      filtering
+        ? `Showing ${visible} matching projects`
         : expanded
           ? "Showing all 9 engineering projects"
-          : "Showing 4 featured projects";
+          : "Showing 4 featured projects"
+    );
+
+    if ($("#emptyProjects")) {
+      $("#emptyProjects").hidden = matches !== 0;
     }
 
-    if (emptyProjects) {
-      emptyProjects.hidden = matches !== 0;
-    }
-
-    if (projectExpand) {
-      projectExpand.hidden = filtering;
+    if ($("#projectExpand")) {
+      $("#projectExpand").hidden = filtering;
     }
 
     toggleProjects?.setAttribute(
-      "aria-expanded",
-      String(expanded)
+      "aria-expanded", String(expanded)
     );
 
-    if (toggleProjectsText) {
-      toggleProjectsText.textContent = expanded
-        ? "SHOW FEWER PROJECTS"
-        : "VIEW ALL NINE PROJECTS";
-    }
+    setText(
+      "#toggleProjectsText",
+      expanded ? "SHOW FEWER PROJECTS" : "VIEW ALL NINE PROJECTS"
+    );
 
-    const arrow = toggleProjects?.querySelector(".expand-icon");
-    if (arrow) arrow.textContent = expanded ? "↖" : "↘";
+    setText(".expand-icon", expanded ? "↖" : "↘");
   }
 
-  projectSearch?.addEventListener("input", updateProjects);
+  searchInput?.addEventListener("input", updateProjects);
 
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -224,7 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       filterButtons.forEach(item => {
         const active = item === button;
-
         item.classList.toggle("active", active);
         item.setAttribute("aria-pressed", String(active));
       });
@@ -247,88 +206,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateProjects();
 
-  /* ========================================
-     03. TECHNICAL IMAGE VIEWER
-  ======================================== */
+  /* PROJECT IMAGE VIEWER */
 
   const imageDialog = $("#imageDialog");
   const dialogImage = $("#dialogImage");
-  const imageDialogTitle = $("#imageDialogTitle");
-  const imageCounter = $("#imageCounter");
-
   const imageButtons = $$(".project-image-button");
 
-  let currentImageIndex = 0;
   let imageGallery = [];
-  let touchStartX = null;
-
-  function getImageGallery() {
-    return imageButtons.filter(button => {
-      return !button.closest(".project-card")?.hidden;
-    });
-  }
+  let imageIndex = 0;
+  let touchX = null;
+  let previousFocus = null;
 
   function showImage(index) {
     if (!imageGallery.length) return;
 
-    currentImageIndex =
-      (index + imageGallery.length) % imageGallery.length;
+    imageIndex = (
+      index + imageGallery.length
+    ) % imageGallery.length;
 
-    const button = imageGallery[currentImageIndex];
+    const button = imageGallery[imageIndex];
 
     if (dialogImage) {
       dialogImage.src = button.dataset.image;
       dialogImage.alt = button.dataset.caption || "Project image";
     }
 
-    if (imageDialogTitle) {
-      imageDialogTitle.textContent =
-        button.dataset.caption || "PROJECT IMAGE";
-    }
+    setText(
+      "#imageDialogTitle",
+      button.dataset.caption || "PROJECT IMAGE"
+    );
 
-    if (imageCounter) {
-      imageCounter.textContent =
-        `${currentImageIndex + 1} / ${imageGallery.length}`;
-    }
+    setText(
+      "#imageCounter",
+      `${imageIndex + 1} / ${imageGallery.length}`
+    );
   }
 
   imageButtons.forEach(button => {
     button.addEventListener("click", () => {
       if (!imageDialog) return;
 
-      imageGallery = getImageGallery();
-      const index = imageGallery.indexOf(button);
+      imageGallery = imageButtons.filter(item =>
+        !item.closest(".project-card")?.hidden
+      );
 
+      const index = imageGallery.indexOf(button);
       if (index < 0) return;
 
+      previousFocus = document.activeElement;
       showImage(index);
-
-      if (!imageDialog.open) {
-        imageDialog.showModal();
-      }
+      imageDialog.showModal();
     });
+  });
+
+  $("#previousImage")?.addEventListener("click", () => {
+    showImage(imageIndex - 1);
+  });
+
+  $("#nextImage")?.addEventListener("click", () => {
+    showImage(imageIndex + 1);
   });
 
   $("#closeImageDialog")?.addEventListener("click", () => {
     imageDialog?.close();
-  });
-
-  $("#previousImage")?.addEventListener("click", () => {
-    showImage(currentImageIndex - 1);
-  });
-
-  $("#nextImage")?.addEventListener("click", () => {
-    showImage(currentImageIndex + 1);
-  });
-
-  imageDialog?.addEventListener("click", event => {
-    if (event.target === imageDialog) {
-      imageDialog.close();
-    }
-  });
-
-  imageDialog?.addEventListener("close", () => {
-    if (dialogImage) dialogImage.removeAttribute("src");
   });
 
   document.addEventListener("keydown", event => {
@@ -336,68 +276,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      showImage(currentImageIndex + 1);
+      showImage(imageIndex + 1);
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      showImage(currentImageIndex - 1);
+      showImage(imageIndex - 1);
     }
   });
 
   dialogImage?.addEventListener("touchstart", event => {
-    touchStartX = event.changedTouches[0].screenX;
+    touchX = event.changedTouches[0].screenX;
   }, { passive: true });
 
   dialogImage?.addEventListener("touchend", event => {
-    if (touchStartX === null) return;
+    if (touchX === null) return;
+    const delta = event.changedTouches[0].screenX - touchX;
 
-    const difference =
-      event.changedTouches[0].screenX - touchStartX;
-
-    if (Math.abs(difference) > 50) {
-      showImage(
-        currentImageIndex + (difference < 0 ? 1 : -1)
-      );
+    if (Math.abs(delta) > 50) {
+      showImage(imageIndex + (delta < 0 ? 1 : -1));
     }
-
-    touchStartX = null;
+    touchX = null;
   }, { passive: true });
 
-  /* ========================================
-     04. PROJECT REPORT PREVIEW
+  imageDialog?.addEventListener("click", event => {
+    if (event.target === imageDialog) imageDialog.close();
+  });
 
-     IMPORTANT:
-     Add exact PDF paths for older projects
-     only after checking the filenames.
-  ======================================== */
+  imageDialog?.addEventListener("close", () => {
+    dialogImage?.removeAttribute("src");
+    if (previousFocus?.isConnected) previousFocus.focus();
+  });
+
+  /* PROJECT REPORTS */
 
   const reports = {
+    obstacle:
+      "assets/projects/obstacle-bot/obstacle-bot-report.pdf",
     inverter:
       "assets/projects/h-bridge-inverter/inverter-report.pdf",
-
     motor:
       "assets/projects/induction-motor-protection/motor-report.pdf",
-
-    obstacle: "assets/projects/obstacle-bot/obstacle-bot-report.docs",
-   overload: "assets/projects/overload-protection/overload-protection-report.pdf",
-
-  am: "assets/projects/am-receiver/am-receiver-report.pdf",
-
-  voting: "assets/projects/digital-voting/digital-voting-report.pdf",
-
-  ar: "assets/projects/ar-frequency/ar-frequency-report.pdf",
-
-  fsr: "assets/projects/fsr-force/fsr-force-report.pdf",
-
-  mole: "assets/projects/mole-game/mole-game-report.pdf"
+    overload: null,
+    am:
+      "assets/projects/am-receiver/am-receiver-report.pdf",
+    voting:
+      "assets/projects/digital-voting/digital-voting-report.pdf",
+    ar:
+      "assets/projects/ar-frequency/ar-frequency-report.pdf",
+    fsr:
+      "assets/projects/fsr-force/fsr-force-report.pdf",
+    mole: null
   };
-
-  const reportDialog = $("#reportDialog");
-  const reportFrame = $("#reportFrame");
-  const reportMessage = $("#reportMessage");
-  const reportTitle = $("#reportDialogTitle");
-  const reportNewTab = $("#openReportNewTab");
 
   const reportNames = {
     obstacle: "Obstacle Handling Bot",
@@ -411,17 +341,19 @@ document.addEventListener("DOMContentLoaded", () => {
     mole: "Mole Game"
   };
 
+  const reportDialog = $("#reportDialog");
+  const reportFrame = $("#reportFrame");
+  const reportMessage = $("#reportMessage");
+  const reportLink = $("#openReportNewTab");
+
   $$(".report-trigger").forEach(button => {
     button.addEventListener("click", () => {
+      if (!reportDialog) return;
+
       const key = button.dataset.project;
       const path = reports[key];
 
-      if (!reportDialog) return;
-
-      if (reportTitle) {
-        reportTitle.textContent =
-          reportNames[key] || "PROJECT REPORT";
-      }
+      setText("#reportDialogTitle", reportNames[key] || "PROJECT REPORT");
 
       if (reportFrame) {
         reportFrame.removeAttribute("src");
@@ -430,72 +362,103 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (reportMessage) {
         reportMessage.hidden = Boolean(path);
-        reportMessage.textContent = path
-          ? ""
-          : "The PDF path for this project has not been configured yet. You can still open the complete case study from its project card.";
+        reportMessage.textContent = path ? "" :
+          "A PDF preview has not been configured for this project. Open its case study for the available documentation.";
       }
 
-      if (reportNewTab) {
-        reportNewTab.hidden = !path;
-
-        if (path) {
-          reportNewTab.href = path;
-        } else {
-          reportNewTab.removeAttribute("href");
-        }
+      if (reportLink) {
+        reportLink.hidden = !path;
+        if (path) reportLink.href = path;
+        else reportLink.removeAttribute("href");
       }
 
-      if (path && reportFrame) {
-        reportFrame.src = path;
-      }
-
+      if (path && reportFrame) reportFrame.src = path;
       reportDialog.showModal();
     });
   });
 
-  function closeReport() {
+  $("#closeReportDialog")?.addEventListener("click", () => {
     reportDialog?.close();
-  }
-
-  $("#closeReportDialog")?.addEventListener("click", closeReport);
+  });
 
   reportDialog?.addEventListener("click", event => {
-    if (event.target === reportDialog) {
-      closeReport();
-    }
+    if (event.target === reportDialog) reportDialog.close();
   });
 
   reportDialog?.addEventListener("close", () => {
-    if (reportFrame) {
-      reportFrame.removeAttribute("src");
-    }
+    reportFrame?.removeAttribute("src");
   });
 
-  /* ========================================
-     05. ENGINEERING LAB TABS
-  ======================================== */
+  /* CAREER TIMELINE */
+
+  const timelineData = {
+    "2022": {
+      title: "Beginning engineering studies",
+      text: "Started the BSc in Electrical & Electronic Engineering at Ahsanullah University of Science and Technology."
+    },
+    "2023": {
+      title: "Developing the engineering foundation",
+      text: "Continued undergraduate engineering studies at AUST, building technical knowledge through coursework and laboratory work."
+    },
+    "2024": {
+      title: "Moving into organizational roles",
+      text: "Began serving as Organizing Director at AIAA AUST Student Branch in December 2024. Also held campus engagement roles during 2024–2025."
+    },
+    "2025": {
+      title: "Event execution and campus engagement",
+      text: "Continued engineering event coordination and campus outreach, including the AIAA AUST Student Branch role through June 2025."
+    },
+    "2026": {
+      title: "Engineering graduation and leadership",
+      text: "Completed BSc studies in Electrical & Electronic Engineering at AUST and served as Vice President of AUST Robotics Club from January to July 2026."
+    }
+  };
+
+  $$("#timelineYears button").forEach(button => {
+    button.addEventListener("click", () => {
+      const year = button.dataset.year;
+      const data = timelineData[year];
+      if (!data) return;
+
+      $$("#timelineYears button").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      setText("#timelineBigYear", year);
+      setText("#timelineCopy h3", data.title);
+      setText("#timelineCopy p", data.text);
+    });
+  });
+
+  /* ENGINEERING LAB TABS */
 
   const labTabs = $$(".lab-tab");
-  const motorPanel = $("#motorPanel");
-  const inverterPanel = $("#inverterPanel");
+  const labPanels = {
+    motor: $("#motorPanel"),
+    inverter: $("#inverterPanel"),
+    robot: $("#robotPanel"),
+    overload: $("#overloadPanel"),
+    am: $("#amPanel"),
+    fsr: $("#fsrPanel")
+  };
 
-  function selectLab(name, focusTab = false) {
+  function selectLab(name, focus = false) {
     labTabs.forEach(tab => {
       const active = tab.dataset.lab === name;
-
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
-
-      if (active && focusTab) tab.focus();
+      if (active && focus) tab.focus();
     });
 
-    if (motorPanel) motorPanel.hidden = name !== "motor";
-    if (inverterPanel) inverterPanel.hidden = name !== "inverter";
+    Object.entries(labPanels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== name;
+    });
 
-    if (name === "inverter") {
-      drawInverter();
-    }
+    if (name === "inverter") drawInverter();
+    if (name === "am") drawAMCurve();
   }
 
   labTabs.forEach((tab, index) => {
@@ -505,18 +468,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tab.addEventListener("keydown", event => {
       if (
-        event.key !== "ArrowRight" &&
-        event.key !== "ArrowLeft"
+        event.key !== "ArrowLeft" &&
+        event.key !== "ArrowRight"
       ) return;
 
       event.preventDefault();
-
-      const direction =
-        event.key === "ArrowRight" ? 1 : -1;
-
-      const next =
-        (index + direction + labTabs.length) %
-        labTabs.length;
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const next = (
+        index + direction + labTabs.length
+      ) % labTabs.length;
 
       selectLab(labTabs[next].dataset.lab, true);
     });
@@ -524,9 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   selectLab("motor");
 
-  /* ========================================
-     06. MOTOR PROTECTION SIMULATION
-  ======================================== */
+  /* 01 MOTOR PROTECTION */
 
   const motorCurrent = $("#motorCurrent");
   const motorVoltage = $("#motorVoltage");
@@ -539,7 +497,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const current = Number(motorCurrent.value);
     const voltage = Number(motorVoltage.value);
-
     const faults = [];
 
     if (current > 1) faults.push("OVERCURRENT");
@@ -550,74 +507,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const fault = faults.length > 0;
 
-    if ($("#currentValue")) {
-      $("#currentValue").textContent =
-        current.toFixed(2) + " A";
-    }
+    setText("#currentValue", current.toFixed(2) + " A");
+    setText("#voltageValue", voltage + " V");
+    setText("#diagramVoltage", voltage + " V");
+    setText("#motorStateLabel",
+      fault ? "FAULT DETECTED" : "NORMAL OPERATION");
+    setText("#relayText", fault ? "OPEN" : "CLOSED");
+    setText("#relayStatus", fault ? "OPEN" : "CLOSED");
+    setText("#buzzerStatus", fault ? "ON" : "OFF");
+    setText("#faultStatus", fault ? faults.join(", ") : "NONE");
 
-    if ($("#voltageValue")) {
-      $("#voltageValue").textContent = voltage + " V";
-    }
-
-    if ($("#diagramVoltage")) {
-      $("#diagramVoltage").textContent = voltage + " V";
-    }
-
-    if ($("#motorStateLabel")) {
-      $("#motorStateLabel").textContent =
-        fault ? "FAULT DETECTED" : "NORMAL OPERATION";
-    }
-
-    if ($("#relayText")) {
-      $("#relayText").textContent =
-        fault ? "OPEN" : "CLOSED";
-    }
-
-    if ($("#relayStatus")) {
-      $("#relayStatus").textContent =
-        fault ? "OPEN" : "CLOSED";
-    }
-
-    if ($("#buzzerStatus")) {
-      $("#buzzerStatus").textContent =
-        fault ? "ON" : "OFF";
-    }
-
-    if ($("#faultStatus")) {
-      $("#faultStatus").textContent =
-        fault ? faults.join(", ") : "NONE";
-    }
-
-    $("#motorPanel .lab-output")
-      ?.classList.toggle("fault", fault);
+    $("#motorOutput")?.classList.toggle("fault", fault);
   }
 
   [
-    motorCurrent,
-    motorVoltage,
-    motorVibration,
-    motorFlame,
-    motorWater
-  ].forEach(input => {
-    input?.addEventListener("input", updateMotor);
-  });
+    motorCurrent, motorVoltage, motorVibration,
+    motorFlame, motorWater
+  ].forEach(input => input?.addEventListener(
+    "input", updateMotor
+  ));
 
   $("#resetMotor")?.addEventListener("click", () => {
     motorCurrent.value = "0.6";
     motorVoltage.value = "220";
-
     motorVibration.checked = false;
     motorFlame.checked = false;
     motorWater.checked = false;
-
     updateMotor();
   });
 
   updateMotor();
 
-  /* ========================================
-     07. INVERTER WAVEFORM SIMULATION
-  ======================================== */
+  /* 02 INVERTER */
 
   const inverterCanvas = $("#inverterCanvas");
   const inverterFrequency = $("#inverterFrequency");
@@ -625,42 +546,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function drawInverter() {
     if (!inverterCanvas) return;
-
     const ctx = inverterCanvas.getContext("2d");
     if (!ctx) return;
 
-    const width = inverterCanvas.width;
-    const height = inverterCanvas.height;
+    const w = inverterCanvas.width;
+    const h = inverterCanvas.height;
+    const frequency = Number(inverterFrequency.value);
+    const zero = Number(inverterZero.value) / 100;
 
-    const frequency =
-      Number(inverterFrequency?.value || 54.88);
-
-    const zeroPercent =
-      Number(inverterZero?.value || 20);
-
-    const period = 1 / frequency;
-    const totalTime = 3 * period;
-
-    ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "#202522";
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, w, h);
 
-    const left = 55;
-    const right = width - 25;
-    const top = 28;
-    const bottom = height - 45;
-
-    const graphWidth = right - left;
-    const graphHeight = bottom - top;
-
-    /* GRID */
+    const left = 65, right = w - 25;
+    const top = 30, bottom = h - 50;
+    const middle = (top + bottom) / 2;
+    const amplitude = (bottom - top) * .36;
 
     ctx.strokeStyle = "#3e483e";
     ctx.lineWidth = 1;
 
     for (let i = 0; i <= 12; i++) {
-      const x = left + i * graphWidth / 12;
-
+      const x = left + i * (right - left) / 12;
       ctx.beginPath();
       ctx.moveTo(x, top);
       ctx.lineTo(x, bottom);
@@ -668,109 +574,67 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     for (let i = 0; i <= 6; i++) {
-      const y = top + i * graphHeight / 6;
-
+      const y = top + i * (bottom - top) / 6;
       ctx.beginPath();
       ctx.moveTo(left, y);
       ctx.lineTo(right, y);
       ctx.stroke();
     }
 
-    const centerY = (top + bottom) / 2;
-    const amplitude = graphHeight * 0.36;
-
-    function voltageAt(time) {
-      const phase = (time % period) / period;
-      const zeroFraction = zeroPercent / 100;
-      const halfZero = zeroFraction / 2;
-
-      if (phase < halfZero) return 0;
-      if (phase < 0.5 - halfZero) return 12;
-      if (phase < 0.5 + halfZero) return 0;
-      if (phase < 1 - halfZero) return -12;
+    function voltageAt(phase) {
+      const p = phase % 1;
+      if (p < zero / 2) return 0;
+      if (p < .5 - zero / 2) return 12;
+      if (p < .5 + zero / 2) return 0;
+      if (p < 1 - zero / 2) return -12;
       return 0;
     }
 
-    /* STEPPED WAVEFORM */
-
     ctx.strokeStyle = "#d9ff43";
     ctx.lineWidth = 3;
-    ctx.lineJoin = "miter";
     ctx.beginPath();
 
     let previousY = null;
-
     const samples = 1500;
 
     for (let i = 0; i <= samples; i++) {
-      const time = i / samples * totalTime;
-      const value = voltageAt(time);
+      const phase = i / samples * 3;
+      const value = voltageAt(phase);
+      const x = left + i / samples * (right - left);
+      const y = middle - value / 12 * amplitude;
 
-      const x = left + i / samples * graphWidth;
-      const y = centerY - value / 12 * amplitude;
-
-      if (i === 0) {
-        ctx.moveTo(x, y);
-      } else {
-        if (y !== previousY) {
-          ctx.lineTo(x, previousY);
-        }
+      if (i === 0) ctx.moveTo(x, y);
+      else {
+        if (y !== previousY) ctx.lineTo(x, previousY);
         ctx.lineTo(x, y);
       }
-
       previousY = y;
     }
 
     ctx.stroke();
 
-    /* AXIS LABELS */
-
     ctx.fillStyle = "#eaece4";
     ctx.font = "15px monospace";
     ctx.textAlign = "right";
-
-    ctx.fillText("+12 V", left - 10, centerY - amplitude + 5);
-    ctx.fillText("0 V", left - 10, centerY + 5);
-    ctx.fillText("-12 V", left - 10, centerY + amplitude + 5);
+    ctx.fillText("+12 V", left - 10, middle - amplitude + 5);
+    ctx.fillText("0 V", left - 10, middle + 5);
+    ctx.fillText("-12 V", left - 10, middle + amplitude + 5);
 
     ctx.textAlign = "left";
-    ctx.fillText(
-      frequency.toFixed(2) + " Hz",
-      left,
-      height - 12
-    );
-
+    ctx.fillText(frequency.toFixed(2) + " Hz", left, h - 12);
     ctx.textAlign = "right";
-    ctx.fillText(
-      "3 CYCLES",
-      right,
-      height - 12
-    );
+    ctx.fillText("3 CYCLES", right, h - 12);
   }
 
   function updateInverter() {
-    if ($("#frequencyValue")) {
-      $("#frequencyValue").textContent =
-        Number(inverterFrequency.value).toFixed(2) + " Hz";
-    }
-
-    if ($("#zeroValue")) {
-      $("#zeroValue").textContent =
-        inverterZero.value + "%";
-    }
-
+    setText("#frequencyValue",
+      Number(inverterFrequency.value).toFixed(2) + " Hz");
+    setText("#zeroValue", inverterZero.value + "%");
     drawInverter();
   }
 
-  inverterFrequency?.addEventListener(
-    "input",
-    updateInverter
-  );
-
-  inverterZero?.addEventListener(
-    "input",
-    updateInverter
-  );
+  inverterFrequency?.addEventListener("input", updateInverter);
+  inverterZero?.addEventListener("input", updateInverter);
 
   $("#resetInverter")?.addEventListener("click", () => {
     inverterFrequency.value = "54.88";
@@ -780,128 +644,322 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateInverter();
 
-  /* ========================================
-     08. INTERACTIVE CAREER TIMELINE
-  ======================================== */
+  /* 03 ROBOTICS */
 
-  const timelineData = {
-    "2022": {
-      title: "Beginning engineering studies",
-      text:
-        "Started the BSc in Electrical & Electronic Engineering at Ahsanullah University of Science and Technology."
-    },
+  const robotDistance = $("#robotDistance");
+  const robotBody = $("#robotBody");
+  const robotObject = $("#robotObject");
 
-    "2023": {
-      title: "Developing the engineering foundation",
-      text:
-        "Continued undergraduate engineering studies at AUST. This year is shown as part of the academic timeline; no separate organizational appointment is listed."
-    },
+  let robotRunning = false;
+  let robotTimers = [];
 
-    "2024": {
-      title: "Moving into organizational roles",
-      text:
-        "Began the Organizing Director role at AIAA AUST Student Branch in December 2024. Also held campus engagement roles during 2024–2025 with Ulterior Engineering Ltd. and Interactive Cares."
-    },
+  function clearRobotTimers() {
+    robotTimers.forEach(clearTimeout);
+    robotTimers = [];
+  }
 
-    "2025": {
-      title: "Event execution and campus engagement",
-      text:
-        "Continued organizational and campus outreach responsibilities, including the AIAA AUST Student Branch role through June 2025."
-    },
+  function scheduleRobot(callback, delay) {
+    robotTimers.push(setTimeout(callback, delay));
+  }
 
-    "2026": {
-      title: "Engineering graduation and leadership",
-      text:
-        "Completed BSc studies in Electrical & Electronic Engineering at AUST and served as Vice President of the AUST Robotics Club from January to July 2026."
-    }
-  };
+  function updateRobotDistance() {
+    const distance = Number(robotDistance?.value || 40);
+    setText("#robotDistanceValue", distance + " cm");
+    setText("#robotReadoutDistance", distance + " cm");
 
-  const timelineButtons = $$("#timelineYears button");
-
-  function selectYear(year) {
-    const data = timelineData[year];
-    if (!data) return;
-
-    timelineButtons.forEach(button => {
-      const active = button.dataset.year === year;
-
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-
-    if ($("#timelineBigYear")) {
-      $("#timelineBigYear").textContent = year;
-    }
-
-    const timelineCopy = $("#timelineCopy");
-
-    if (timelineCopy) {
-      const heading = timelineCopy.querySelector("h3");
-      const paragraph = timelineCopy.querySelector("p");
-
-      if (heading) heading.textContent = data.title;
-      if (paragraph) paragraph.textContent = data.text;
+    if (!robotRunning) {
+      setText("#robotStateLabel",
+        distance <= 15 ? "OBSTACLE DETECTED" : "PATH CLEAR");
+      setText("#robotStatus",
+        distance <= 15 ? "STOP REQUIRED" : "READY");
     }
   }
 
-  timelineButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      selectYear(button.dataset.year);
-    });
+  function resetRobot() {
+    clearRobotTimers();
+    robotRunning = false;
+    robotBody?.classList.remove("robot-moving");
+    robotObject?.classList.remove(
+      "robot-carried", "robot-delivered"
+    );
+
+    if (robotDistance) robotDistance.value = "40";
+    setText("#robotStatus", "READY");
+    setText("#robotStateLabel", "READY");
+    setText("#robotGripper", "OPEN");
+    updateRobotDistance();
+  }
+
+  robotDistance?.addEventListener("input", () => {
+    if (!robotRunning) updateRobotDistance();
   });
 
-  selectYear("2026");
+  $("#robotStart")?.addEventListener("click", () => {
+    if (robotRunning) return;
 
-  /* ========================================
-     09. COPY EMAIL
-  ======================================== */
+    clearRobotTimers();
+    robotBody?.classList.remove("robot-moving");
+    robotObject?.classList.remove(
+      "robot-carried", "robot-delivered"
+    );
 
-  const copyEmailBtn = $("#copyEmailBtn");
-  const copyEmailStatus = $("#copyEmailStatus");
+    const distance = Number(robotDistance.value);
 
-  copyEmailBtn?.addEventListener("click", async () => {
-    const email = copyEmailBtn.dataset.email;
+    if (distance > 15) {
+      setText("#robotStatus", "MOVING FORWARD");
+      setText("#robotStateLabel", "PATH CLEAR");
+      setText("#robotGripper", "OPEN");
+      return;
+    }
+
+    robotRunning = true;
+    robotDistance.disabled = true;
+    setText("#robotStatus", "OBSTACLE DETECTED");
+    setText("#robotStateLabel", "STOPPING");
+
+    scheduleRobot(() => {
+      setText("#robotStatus", "APPROACHING OBJECT");
+      robotBody?.classList.add("robot-moving");
+    }, 500);
+
+    scheduleRobot(() => {
+      setText("#robotStatus", "GRIPPING OBJECT");
+      setText("#robotGripper", "CLOSED");
+      robotObject?.classList.add("robot-carried");
+    }, 1800);
+
+    scheduleRobot(() => {
+      setText("#robotStatus", "MOVING TO DROP ZONE");
+    }, 3000);
+
+    scheduleRobot(() => {
+      robotObject?.classList.remove("robot-carried");
+      robotObject?.classList.add("robot-delivered");
+      setText("#robotGripper", "OPEN");
+      setText("#robotStatus", "OBJECT DELIVERED");
+      setText("#robotStateLabel", "SEQUENCE COMPLETE");
+      robotRunning = false;
+      robotDistance.disabled = false;
+    }, 4200);
+  });
+
+  $("#robotReset")?.addEventListener("click", () => {
+    if (robotDistance) robotDistance.disabled = false;
+    resetRobot();
+  });
+
+  updateRobotDistance();
+
+  /* 04 OVERLOAD */
+
+  const bulbCount = $("#bulbCount");
+  let overloadTripped = false;
+
+  function updateOverload() {
+    if (!bulbCount) return;
+
+    const count = Number(bulbCount.value);
+    const current = count * 100 / 220;
+
+    if (current > .7) overloadTripped = true;
+
+    setText("#bulbCountValue", count);
+    setText("#overloadCurrent", current.toFixed(3) + " A");
+    setText("#overloadRelay",
+      overloadTripped ? "OPEN" : "CLOSED");
+    setText("#overloadBuzzer",
+      overloadTripped ? "ON" : "OFF");
+    setText("#overloadStateLabel",
+      overloadTripped ? "OVERLOAD TRIPPED" : "NORMAL");
+
+    $$(".sim-bulb").forEach((bulb, index) => {
+      const connected = index < count;
+      bulb.classList.toggle("connected", connected);
+      bulb.classList.toggle(
+        "lit", connected && !overloadTripped
+      );
+    });
+
+    $("#overloadOutput")?.classList.toggle(
+      "fault", overloadTripped
+    );
+  }
+
+  bulbCount?.addEventListener("input", updateOverload);
+
+  $("#overloadReset")?.addEventListener("click", () => {
+    overloadTripped = false;
+    bulbCount.value = "1";
+    updateOverload();
+  });
+
+  updateOverload();
+
+  /* 05 AM RECEIVER */
+
+  const amCapacitance = $("#amCapacitance");
+  const amCanvas = $("#amCanvas");
+  const AM_L = 44e-6;
+
+  function amFrequencyHz(capacitancePF) {
+    return 1 / (
+      2 * Math.PI *
+      Math.sqrt(AM_L * capacitancePF * 1e-12)
+    );
+  }
+
+  function drawAMCurve() {
+    if (!amCanvas) return;
+    const ctx = amCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const w = amCanvas.width, h = amCanvas.height;
+    const resonance =
+      amFrequencyHz(Number(amCapacitance.value)) / 1e6;
+
+    ctx.fillStyle = "#202522";
+    ctx.fillRect(0, 0, w, h);
+
+    const left = 65, right = w - 30;
+    const top = 30, bottom = h - 50;
+
+    ctx.strokeStyle = "#3d493d";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 10; i++) {
+      const x = left + (right - left) * i / 10;
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, bottom);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i <= 5; i++) {
+      const y = top + (bottom - top) * i / 5;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    }
+
+    const minF = .4, maxF = 2.5;
+    const xAt = f =>
+      left + (f - minF) / (maxF - minF) * (right - left);
+
+    ctx.strokeStyle = "#d9ff43";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    for (let i = 0; i <= 700; i++) {
+      const f = minF + (maxF - minF) * i / 700;
+      const response = 1 / Math.sqrt(
+        1 + Math.pow((f - resonance) / .11, 2)
+      );
+      const x = xAt(f);
+      const y = bottom - response * (bottom - top) * .9;
+
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    const markerX = xAt(resonance);
+    if (markerX >= left && markerX <= right) {
+      ctx.strokeStyle = "#c65c3a";
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(markerX, top);
+      ctx.lineTo(markerX, bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.fillStyle = "#eaece4";
+    ctx.font = "14px monospace";
+    ctx.textAlign = "left";
+    ctx.fillText("0.4 MHz", left, h - 15);
+    ctx.textAlign = "right";
+    ctx.fillText("2.5 MHz", right, h - 15);
+  }
+
+  function updateAM() {
+    if (!amCapacitance) return;
+
+    const capacitance = Number(amCapacitance.value);
+    const mhz = amFrequencyHz(capacitance) / 1e6;
+    const value = mhz.toFixed(3) + " MHz";
+
+    setText("#amCapValue", capacitance + " pF");
+    setText("#amCapReadout", capacitance + " pF");
+    setText("#amFrequency", value);
+    setText("#amFrequencyReadout", value);
+    setText("#amBandStatus",
+      mhz >= .53 && mhz <= 1.6
+        ? "AM BROADCAST BAND"
+        : "OUTSIDE AM BAND");
+
+    drawAMCurve();
+  }
+
+  amCapacitance?.addEventListener("input", updateAM);
+
+  $("#amReset")?.addEventListener("click", () => {
+    amCapacitance.value = "400";
+    updateAM();
+  });
+
+  updateAM();
+
+  /* 06 FSR FORCE MEASUREMENT */
+
+  const fsrForce = $("#fsrForce");
+  const fsrLEDs = $$("#fsrLedBar span");
+
+  function updateFSR() {
+    if (!fsrForce) return;
+
+    const force = Number(fsrForce.value);
+
+    // Illustrative response, not a measured calibration.
+    const resistance = 100 / Math.pow(force + .5, 1.3);
+    const normalized = (force - .1) / 9.9;
+    const ledCount = Math.max(
+      1, Math.min(10, Math.ceil(normalized * 10))
+    );
+
+    fsrLEDs.forEach((led, index) => {
+      led.classList.toggle("active", index < ledCount);
+    });
+
+    const forceText = force.toFixed(1) + " N";
+    setText("#fsrForceValue", forceText);
+    setText("#fsrMainForce", forceText);
+    setText("#fsrReadoutForce", forceText);
+    setText("#fsrResistance", resistance.toFixed(2) + " kΩ");
+    setText("#fsrLedLevel", ledCount + " / 10");
+  }
+
+  fsrForce?.addEventListener("input", updateFSR);
+
+  $("#fsrReset")?.addEventListener("click", () => {
+    fsrForce.value = "2";
+    updateFSR();
+  });
+
+  updateFSR();
+
+  /* COPY EMAIL */
+
+  $("#copyEmailBtn")?.addEventListener("click", async () => {
+    const email = $("#copyEmailBtn").dataset.email;
 
     try {
       await navigator.clipboard.writeText(email);
-
-      if (copyEmailStatus) {
-        copyEmailStatus.textContent =
-          "Email address copied.";
-      }
+      setText("#copyEmailStatus", "Email address copied.");
     } catch (error) {
-      if (copyEmailStatus) {
-        copyEmailStatus.textContent =
-          "Copy unavailable. Email: " + email;
-      }
+      setText("#copyEmailStatus",
+        "Copy unavailable. Email: " + email);
     }
   });
-
-  /* ========================================
-     10. ANIMATED Z/ LOGO
-  ======================================== */
-
-  const brand = $(".brand");
-  const logoSlash = $(".logo-slash");
-
-  if (brand && logoSlash && !reduceMotion) {
-    brand.addEventListener("mouseenter", () => {
-      logoSlash.style.transform =
-        "rotate(22deg) translateY(-4px)";
-    });
-
-    brand.addEventListener("mouseleave", () => {
-      logoSlash.style.transform = "";
-    });
-
-    brand.addEventListener("focusin", () => {
-      logoSlash.style.transform =
-        "rotate(22deg) translateY(-4px)";
-    });
-
-    brand.addEventListener("focusout", () => {
-      logoSlash.style.transform = "";
-    });
-  }
 
 });
